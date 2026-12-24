@@ -18,6 +18,26 @@
 @media(min-width:721px){.hero{padding:29px 40px;min-height:270px}.hero h1{font-size:clamp(2.7rem,3.8vw,3.7rem);margin:12px 0 10px}.hero-meta{margin-top:15px}.quick-info{margin:16px 0 23px}.section-head{margin-top:18px}.countdown{top:26px;right:28px}}
 @media(max-width:720px){.mobile-map-button{display:block;width:100%;color:var(--teal);background:#eaf3eb;border:1px solid #dbe7dc;font-weight:750;padding:10px;border-radius:9px;margin:8px 0 12px;font-size:.86rem}.map-chip{min-height:35px}.complete-btn,.fav-btn,.locate-btn{min-height:36px}.fav-btn{min-width:37px}.day-tab{min-width:112px}}
 
+
+.place-info{margin:12px 0 8px;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fcfdf9}
+.place-photo{display:flex;align-items:stretch;gap:12px;color:var(--ink);padding:10px;background:#f0f4ee;min-height:90px;text-decoration:none}
+.place-photo img{width:126px;height:92px;object-fit:cover;border-radius:8px;display:block;flex:none;background:#e3e9e1}
+.place-photo .photo-text{font-size:.78rem;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.place-photo .photo-text b{font-size:.82rem;color:var(--teal)}.place-photo .photo-text small{font-size:.72rem;color:var(--muted);overflow-wrap:anywhere}
+.place-photo.no-photo{min-height:0;display:block;background:#f4f2e8;padding:10px 12px;font-size:.8rem}
+.place-photo img.photo-failed{display:none}.place-photo img.photo-failed+.photo-text b::after{content:"（圖片無法載入，點此查看來源）";font-weight:500}
+.place-quick{padding:10px 12px;display:grid;gap:3px;font-size:.82rem;color:var(--muted);overflow-wrap:anywhere}
+.place-quick strong{color:var(--ink);font-size:.88rem}.place-quick .price-highlight{color:var(--teal);font-weight:750}
+.place-more{margin:0;border-top:1px solid var(--line);font-size:.84rem}.place-more summary{padding:10px 12px;color:var(--teal);font-weight:750;cursor:pointer}
+.place-expanded{padding:0 12px 12px;display:grid;gap:9px;overflow-wrap:anywhere}.place-expanded p{margin:0;color:var(--ink);font-size:.84rem;line-height:1.55}
+.price-row{padding:5px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.price-row span:first-child{flex:1}.price-row strong{text-align:right;color:var(--teal);max-width:62%}
+.source-links{display:flex;gap:8px 12px;flex-wrap:wrap}.source-links a{font-size:.78rem;color:var(--teal);text-decoration:underline}
+.priority{display:inline-block;margin-left:6px;font-size:.72rem;font-weight:750;border-radius:20px;padding:3px 7px;background:#e6f1e9;color:#215b4e}.priority.must{background:#fff0d6;color:#865c16}
+.direct-map{font-size:.79rem;font-weight:750;color:var(--teal);border:1px solid var(--line);border-radius:8px;padding:6px 9px;background:#fff;display:inline-flex;align-items:center;text-decoration:none}
+.backup-actions{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 8px}.food-item .direct-map{margin-top:7px}
+.map-detail .place-info{margin-top:8px}.map-detail .place-photo img{width:100px;height:78px}
+@media(max-width:500px){.place-photo{gap:9px;padding:8px}.place-photo img{width:99px;height:78px}.place-quick{padding:9px 10px}.place-expanded{padding:0 10px 10px}.price-row strong{max-width:58%}.place-more summary{font-size:.82rem}.card-actions{flex-wrap:wrap}.place-photo .photo-text{font-size:.75rem}.place-photo .photo-text small{font-size:.68rem}}
 </style>
 
 </head>
@@ -43,10 +63,10 @@
 <section class="quick-info" aria-label="旅程小資訊">
  <div class="quick-item"><span class="quick-icon">⌂</span><div><small>住宿基地</small><b>弘大入口站 1 號出口</b></div><a href="https://map.naver.com/p/search/홍대입구역%201번출구" target="_blank" rel="noopener">地圖</a></div>
  <div class="quick-item"><span class="quick-icon">▤</span><div><small>交通方式</small><b>地鐵 · 步行 · 接駁</b></div><button class="text-btn" data-view="prep">攻略</button></div>
- <div class="quick-item"><span class="quick-icon">❄</span><div><small>冬季提醒</small><b>每天保留雨雪 B 方案</b></div><a href="https://weather.naver.com/" target="_blank" rel="noopener">查天氣</a></div>
+ <div class="quick-item"><span class="quick-icon">❄</span><div><small>正式定案</small><b>2/25 南怡島＋雪樂園 A 方案</b></div><a href="https://weather.naver.com/" target="_blank" rel="noopener">查天氣</a></div>
 </section>
 <section id="trip-view" class="view">
-<div class="section-head"><div><p class="eyebrow">YOUR ITINERARY</p><h2>今日想去哪裡？</h2></div><div class="progress-wrap"><span id="progress-text">行程完成 0%</span><div class="progress-track"><div id="progress-bar"></div></div></div></div>
+<div class="section-head"><div><p class="eyebrow">SEOUL 2027</p><h2>六天確認行程</h2><p class="muted small">2026/12/24 核對｜價位為參考價或明示預算；₩1,000 ≈ NT$23，出發前確認。</p></div><div class="progress-wrap"><span id="progress-text">行程完成 0%</span><div class="progress-track"><div id="progress-bar"></div></div></div></div>
 <div id="day-tabs" class="day-tabs" aria-label="選擇旅行日期"></div>
 <div class="main-grid">
  <div class="itinerary panel">
@@ -64,10 +84,10 @@
     <span class="map-status" id="map-status">區域示意地圖</span><a class="attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
    </div>
    <div id="map-detail" class="map-detail"></div>
-   <p class="map-note">圖釘表示概略區域；連線只表示走訪順序，不是實際交通路線。點選圖釘可開啟韓國地圖查導航。</p>
+   <p class="map-note">點位依指定地址地理編碼，入口可能略有差異。虛線為走訪順序，非實際道路；二選一及團車順序以當天決定及憑證為準。點選地圖或 Naver 查即時導航。</p>
  </div>
  <div class="panel transport-panel"><p class="eyebrow">GETTING AROUND</p><h2>交通走法</h2><div id="transport"></div></div>
- <div class="panel food-panel"><p class="eyebrow">FOOD & SHOPPING</p><h2>今天吃什麼？</h2><div id="food"></div></div>
+ <div class="panel food-panel"><p class="eyebrow">FOOD & SHOPPING</p><h2>推薦餐點・商品及費用</h2><div id="food"></div></div>
  </aside>
 </div>
 </section>
@@ -75,106 +95,2367 @@
 <div class="section-head"><div><p class="eyebrow">READY TO GO</p><h2>行前準備</h2><p class="muted">出發前打勾確認，在手機上也能隨時查看。</p></div><p id="prep-count" class="count-pill"></p></div>
 <div class="prep-grid">
 <div class="panel prep-panel"><h2>出發前確認清單</h2><div id="checklist"></div><button id="reset-checklist" class="outline-btn">重新勾選</button></div>
-<div class="panel prep-panel"><h2>住宿 & 交通</h2><div class="info-block"><h3>Hongdae Residence-2</h3><p>弘大入口站 1 號出口約 1 分鐘<br>157 Yanghwa-ro, Mapo-gu, Seoul</p><p>入住 2/23 15:00–23:00<br>退房 2/28 07:00–11:00</p><a class="primary-btn" target="_blank" rel="noopener" href="https://map.naver.com/p/search/마포구%20양화로%20157">開啟住宿附近地圖</a></div><div class="info-block"><h3>地鐵為主，步行為輔</h3><p>每天以弘大入口站為基地。每人準備交通卡，出發前比較 T-money、WOWPASS 與短期票；雪天或提重物可叫車。</p></div><div class="info-block"><h3>需要再次確認</h3><p>航班、滑雪集合與接駁、汗蒸幕、餐廳營業時間和快閃活動，先不填未確認資料。</p></div></div>
-<div class="panel prep-panel"><h2>韓國旅行實用工具</h2><div id="tools-list"></div></div>
+<div class="panel prep-panel"><h2>住宿 & 交通</h2><div class="info-block"><h3>Hongdae Residence-2</h3><p>弘大入口站 1 號出口約 1 分鐘<br>157 Yanghwa-ro, Mapo-gu, Seoul</p><p>入住 2/23 15:00–23:00<br>退房 2/28 07:00–11:00</p><a class="primary-btn" target="_blank" rel="noopener" href="https://map.naver.com/p/search/마포구%20양화로%20157">開啟住宿附近地圖</a></div><div class="info-block"><h3>地鐵為主，步行為輔</h3><p>每天以弘大入口站為基地。每人準備交通卡，出發前比較 T-money、WOWPASS 與短期票；雪天或提重物可叫車。</p></div><div class="info-block"><h3>需要再次確認</h3><p>2/25 南怡島＋Vivaldi Snowy Land A方案已定案，尚未訂團；確認雙點票種、含渡輪／雪樂園門票、三人總價、集合憑證及取消條件。再確認醬蟹混點、汗蒸幕、營業時間及寄放行李。</p><a class="primary-btn" href="https://www.kkday.com/en/product/29022-seoul-vivaldi-park-snowy-land-tour-korea" target="_blank" rel="noopener">查看候選 A 方案</a></div></div>
+<div class="panel prep-panel" id="backup"><h2>手機與電腦備份移轉</h2><p class="muted small">收藏、完成紀錄、行前清單及首頁旅程草稿只保存於目前瀏覽器。下載 JSON 備份後，在另一台裝置開啟同網址匯入。勿公開分享備份。</p><div class="backup-actions"><button type="button" id="export-backup" class="primary-btn">下載備份 JSON</button><button type="button" id="import-backup" class="secondary-btn">匯入備份</button><input id="backup-file" type="file" accept=".json,application/json" hidden></div><p class="muted small" id="backup-status" aria-live="polite"></p></div><div class="panel prep-panel"><h2>韓國旅行實用工具</h2><div id="tools-list"></div></div>
 <div class="panel prep-panel"><h2>現場實用韓語</h2><div id="phrases"></div></div>
 </div>
 </section>
 <section id="saved-view" class="view hidden">
 <div class="section-head"><div><p class="eyebrow">MY FAVORITES</p><h2>我的收藏</h2><p class="muted">在行程中點擊愛心，將想去的地方快速收集。</p></div></div>
-<div id="favorites-list" class="favorites-grid"></div>
+<div id="favorites-list" class="favorites-grid"></div><div id="legacy-archive" class="panel hidden" style="padding:18px;margin-top:18px"></div>
 </section>
-<footer><span>旅遊小助手・首爾 2027</span><span>行程以原首爾家庭旅行手冊為基礎；日期與時段為規劃參考，出發前請重新確認。<br><a href="https://english.visitseoul.net/AboutSeoul" target="_blank" rel="noopener">首爾官方旅遊資訊</a> · <a href="https://english.visitkorea.or.kr/" target="_blank" rel="noopener">VISITKOREA</a></span></footer>
+<footer><span>旅遊小助手・首爾 2027</span><span>更新：2026/12/24｜依家庭確認的新版六天行程。照片引用公開來源作現地辨識，可能為舊照、外部圖片可能失效；點照片來源核對最新門面，價格及營運出發前再確認。<br><a href="https://english.visitseoul.net/AboutSeoul" target="_blank" rel="noopener">首爾官方旅遊資訊</a> · <a href="https://english.visitkorea.or.kr/" target="_blank" rel="noopener">VISITKOREA</a></span></footer>
 </main>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 const PLACES={
- home:{name:"弘大入口站 1 號出口",ko:"홍대입구역 1번출구",lat:37.5572,lon:126.9244,area:"弘大・住宿基地"},
- hongdae:{name:"弘大主商圈",ko:"홍대 걷고싶은거리",lat:37.5534,lon:126.9236,area:"麻浦區"},
- yeonnam:{name:"延南洞",ko:"연남동",lat:37.5652,lon:126.9259,area:"麻浦區"},
- ak:{name:"AK PLAZA 弘大",ko:"AK플라자 홍대",lat:37.5578,lon:126.9268,area:"弘大"},
- palace:{name:"景福宮",ko:"경복궁",lat:37.5796,lon:126.9770,area:"鐘路區"},
- bukchon:{name:"北村韓屋村",ko:"북촌한옥마을",lat:37.5826,lon:126.9830,area:"鐘路區"},
- anguk:{name:"安國站・咖啡區",ko:"안국역",lat:37.5765,lon:126.9855,area:"鐘路區"},
- insa:{name:"仁寺洞",ko:"인사동",lat:37.5734,lon:126.9849,area:"鐘路區"},
- ikseon:{name:"益善洞韓屋街",ko:"익선동 한옥거리",lat:37.5740,lon:126.9897,area:"鐘路區"},
- gwangjang:{name:"廣藏市場",ko:"광장시장",lat:37.5701,lon:126.9998,area:"鐘路區"},
- ddp:{name:"東大門設計廣場 DDP",ko:"동대문디자인플라자",lat:37.5668,lon:127.0093,area:"東大門"},
- chicken:{name:"東大門一隻雞街",ko:"동대문 닭한마리 골목",lat:37.5707,lon:127.0052,area:"鐘路區"},
- museum:{name:"國立民俗博物館",ko:"국립민속박물관",lat:37.5815,lon:126.9790,area:"景福宮周邊"},
- coex:{name:"COEX 星空圖書館",ko:"별마당도서관",lat:37.5103,lon:127.0596,area:"江南區"},
- aquarium:{name:"COEX 水族館",ko:"코엑스 아쿠아리움",lat:37.5130,lon:127.0590,area:"江南區"},
- seongsu:{name:"聖水站",ko:"성수역",lat:37.5446,lon:127.0557,area:"城東區"},
- yeonmujang:{name:"延武場路",ko:"연무장길",lat:37.5425,lon:127.0528,area:"聖水"},
- forest:{name:"首爾林",ko:"서울숲",lat:37.5444,lon:127.0377,area:"城東區"},
- namdaemun:{name:"南大門市場",ko:"남대문시장",lat:37.5593,lon:126.9778,area:"中區"},
- fish:{name:"南大門白帶魚街",ko:"남대문 갈치조림 골목",lat:37.5590,lon:126.9774,area:"南大門市場內"},
- myeongdong:{name:"明洞主街",ko:"명동거리",lat:37.5626,lon:126.9851,area:"中區"},
- tower:{name:"N 首爾塔",ko:"N서울타워",lat:37.5512,lon:126.9882,area:"南山"},
- cable:{name:"南山纜車",ko:"남산케이블카",lat:37.5565,lon:126.9846,area:"南山"}
+  "home": {
+    "name": "弘大住宿基地／1號出口",
+    "ko": "홍대입구역 1번출구",
+    "lat": 37.556508,
+    "lon": 126.923181,
+    "area": "弘大・住宿基地",
+    "addr": "서울 마포구 양화로 157",
+    "access": "弘大入口站（2號線／AREX）1號出口；住宿約1分鐘。",
+    "hours": "入住15:00–23:00；退房07:00–11:00",
+    "description": "原住宿維持不變。照片為車站1號出口，而非住宿門面；寄放行李請事先確認。",
+    "items": [],
+    "refs": [
+      [
+        "機場鐵路交通",
+        "https://english.visitseoul.net/airport-to-seoul"
+      ]
+    ],
+    "photo": {
+      "src": "https://cdn.4travel.jp/img/thumbnails/imk/tips_pict/19/57/31/650x450_19573179.jpg?updated_at=1704026901",
+      "source": "https://4travel.jp/os_shisetsu/10415888",
+      "label": "弘大入口站 1 號出口實景"
+    }
+  },
+  "hongdae": {
+    "name": "弘大步行街",
+    "ko": "홍대 걷고싶은거리",
+    "lat": 37.5534,
+    "lon": 126.9236,
+    "area": "弘大",
+    "addr": "서울 마포구 어울마당로 일대",
+    "access": "弘大入口站主商圈，步行至 어울마당로。",
+    "hours": "各店營業時間不同",
+    "description": "街頭表演、青年文化與韓國日常。留時間散步，不掃貨。",
+    "items": [
+      [
+        "散步",
+        "免費"
+      ]
+    ],
+    "refs": [
+      [
+        "韓國觀光公社",
+        "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=c92fa510-548b-4da9-b6f4-7491c603bba6"
+      ]
+    ],
+    "photo": {
+      "src": "https://cdn.visitkorea.or.kr/img/call?cmd=VIEW&id=bb0b17fc-37e5-4d20-a6cc-53b374a4d5b5",
+      "source": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=c92fa510-548b-4da9-b6f4-7491c603bba6",
+      "label": "弘大步行街地標招牌"
+    }
+  },
+  "yupdduk": {
+    "name": "東大門獵奇年糕 弘大店 ★",
+    "ko": "동대문엽기떡볶이 홍대점",
+    "lat": 37.555896,
+    "lon": 126.924884,
+    "area": "弘大",
+    "addr": "서울 마포구 어울마당로 134 2층",
+    "access": "弘大入口站商圈；認準 어울마당로 134，2樓。",
+    "hours": "店家資訊11:10–24:00；其他平台時間不同，出發前核對",
+    "description": "必吃。三人分享，選最低辣度；可加飯糰、蒸蛋。",
+    "items": [
+      [
+        "招牌年糕",
+        "₩14,000起（NT$322）"
+      ],
+      [
+        "實惠套餐",
+        "₩17,500起（NT$403）"
+      ],
+      [
+        "精選套餐",
+        "₩20,000起（NT$460）"
+      ]
+    ],
+    "refs": [
+      [
+        "指定分店與菜單",
+        "https://www.daangn.com/kr/local-profile/%EB%8F%99%EB%8C%80%EB%AC%B8%EC%97%BD%EA%B8%B0%EB%96%A1%EB%B3%B6%EC%9D%B4-%ED%99%8D%EB%8C%80%EC%A0%90-xkas9rurd6sw/"
+      ],
+      [
+        "分店定位與候位",
+        "https://www.tabling.co.kr/place/677ccfa366de5f069884984f"
+      ]
+    ],
+    "photo": {
+      "src": "https://www.lemon8-app.com/seo/image?index=3&item_id=7341026715923284481&sign=ac4992cc5ec65a353cee28f6c033d84c",
+      "source": "https://www.lemon8-app.com/%40jialaksa2/7341026715923284481?region=sg",
+      "label": "弘大分店菜單照片（完整門面尚未核對）"
+    }
+  },
+  "musinsa": {
+    "name": "MUSINSA STANDARD 弘大店",
+    "ko": "무신사 스탠다드 홍대",
+    "lat": 37.555309,
+    "lon": 126.92239,
+    "area": "弘大",
+    "addr": "서울 마포구 양화로 144",
+    "access": "弘大入口站1號出口附近，沿 양화로 步行。",
+    "hours": "11:00–21:00（官方）",
+    "description": "精選韓國基本款服飾；停留45–60分鐘，沒有購物義務。",
+    "items": [
+      [
+        "基本圓領T恤",
+        "₩19,900（NT$458，官網原價）"
+      ],
+      [
+        "帽T、寬褲",
+        "實穿再買；現場比價"
+      ]
+    ],
+    "refs": [
+      [
+        "官方分店資訊",
+        "https://locations.musinsa.com/ko/stndhd"
+      ],
+      [
+        "參考商品",
+        "https://www.musinsa.com/products/2341450"
+      ]
+    ],
+    "photo": {
+      "src": "https://image.msscdn.net/thumbnails/cms/v2/content/file_1764220781160_161088000_83we81.png?w=1080",
+      "source": "https://www.musinsa.com/content/1443470723543047006",
+      "label": "品牌公布的弘大店重新開幕外觀"
+    }
+  },
+  "yookji": {
+    "name": "육지 韓式烤肉",
+    "ko": "홍대 육지",
+    "lat": 37.549731,
+    "lon": 126.917443,
+    "area": "合井・弘大",
+    "addr": "서울 마포구 독막로3길 34 1층",
+    "access": "2號線弘大入口 → 合井站3號出口，步行約5分鐘；亦可短程叫車。",
+    "hours": "11:30–22:00；週五、六可能延至23:00",
+    "description": "特色豬肉拼盤、招牌豬排骨，店員代烤。",
+    "items": [
+      [
+        "綜合肉品拼盤",
+        "₩62,000（NT$1,426）"
+      ],
+      [
+        "招牌豬排骨",
+        "₩20,000（NT$460）"
+      ],
+      [
+        "三人預留",
+        "NT$1,600–2,100"
+      ]
+    ],
+    "refs": [
+      [
+        "菜單與代烤資訊",
+        "https://eatrank.co.kr/%EB%A7%A4%EC%9E%A5/%ED%99%8D%EB%8C%80-%EC%9C%A1%EC%A7%80"
+      ]
+    ],
+    "photo": {
+      "src": "https://media.triple.guide/triple-cms/c_limit%2Cf_auto%2Ch_2048%2Cw_2048/5cd47a65-6fb8-4c38-8a1e-9ac40130c177.jpeg",
+      "source": "https://world.nol.com/en/content/pois/a0a9102c-7547-4306-b38d-7447a98d2517",
+      "label": "實際店家 PORK-PEAK 招牌"
+    }
+  },
+  "egg": {
+    "name": "EGGDROP 弘大入口店",
+    "ko": "에그드랍 홍대입구점",
+    "lat": 37.553791,
+    "lon": 126.922926,
+    "area": "弘大",
+    "addr": "서울 마포구 홍익로 15 1층 4호",
+    "access": "弘大主商圈，從住宿步行；營業前改附近超商。",
+    "hours": "約08:30–22:00；週末可能08:00開",
+    "description": "韓式蛋吐司，適合快速早餐或外帶。",
+    "items": [
+      [
+        "Good Morning Brunch",
+        "₩6,400（NT$147）"
+      ],
+      [
+        "火腿起司貝果",
+        "₩5,700（NT$131）"
+      ],
+      [
+        "American Brunch",
+        "₩7,400（NT$170）"
+      ]
+    ],
+    "refs": [
+      [
+        "菜單及地址",
+        "https://www.diningcode.com/profile.php?rid=gGYmUotBl0mr"
+      ]
+    ],
+    "photo": {
+      "src": "https://www.hanchao.com/varimg/photogallery/Article_Photo/16522/big_292476.jpg",
+      "source": "https://www.hanchao.com/contents/food_detail.html?id=25734",
+      "label": "弘大入口店門面"
+    }
+  },
+  "palace": {
+    "name": "景福宮（光化門）",
+    "ko": "경복궁",
+    "lat": 37.575919,
+    "lon": 126.976816,
+    "area": "鐘路區",
+    "addr": "서울 종로구 사직로 161",
+    "access": "2號線弘大入口→乙支路3街，轉3號線景福宮站5號出口；光化門為辨識地標。",
+    "hours": "2月09:00–17:00；16:00停止入場；週二休館",
+    "description": "朝鮮王朝代表性宮殿；以勤政殿及宮殿重點路線為主。守門將交接依當天公告。",
+    "items": [
+      [
+        "成人門票",
+        "₩3,000（NT$69）；18歲憑護照確認優惠"
+      ]
+    ],
+    "refs": [
+      [
+        "官方開放時間",
+        "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"
+      ],
+      [
+        "官方票價",
+        "https://royal.khs.go.kr/ENG/contents/R703000000.do"
+      ]
+    ],
+    "photo": {
+      "src": "https://media.timeout.com/images/102419519/image.jpg",
+      "source": "https://www.timeout.com/seoul/attractions/gyeongbokgung",
+      "label": "景福宮光化門實景"
+    }
+  },
+  "tosok": {
+    "name": "土俗村蔘雞湯",
+    "ko": "토속촌삼계탕",
+    "lat": 37.5776,
+    "lon": 126.9716,
+    "area": "西村・景福宮",
+    "addr": "서울 종로구 자하문로5길 5",
+    "access": "景福宮站2號出口附近約200公尺；吃完後搭3號線景福宮→安國一站。",
+    "hours": "每日10:00–22:00（首爾官方旅遊資訊）",
+    "description": "傳統韓屋裡品嘗暖呼呼的蔘雞湯。正式取代陳玉華一隻雞。",
+    "items": [
+      [
+        "招牌蔘雞湯",
+        "₩20,000（NT$460）"
+      ],
+      [
+        "烏骨雞蔘雞湯",
+        "₩25,000（NT$575）"
+      ],
+      [
+        "三碗基本款",
+        "₩60,000（NT$1,380）"
+      ]
+    ],
+    "refs": [
+      [
+        "首爾官方旅遊資料",
+        "https://korean.visitseoul.net/restaurants/TosokchonSamgyetang/KOPywjsmm"
+      ],
+      [
+        "2026/12菜單參考",
+        "https://onlykorea.me/%EC%84%9C%EC%B4%8C-%ED%86%A0%EC%86%8D%EC%B4%8C-%EC%82%BC%EA%B3%84%ED%83%95/"
+      ]
+    ],
+    "photo": {
+      "src": "https://img.bigmouthblog.tw/2019/09/1569378805-e55984002400257de08e052ab76da7de.jpg",
+      "source": "https://bigmouthblog.tw/blog/post/190907",
+      "label": "土俗村韓屋門面"
+    }
+  },
+  "bukchon": {
+    "name": "北村韓屋村（文化中心）",
+    "ko": "북촌문화센터",
+    "lat": 37.579046,
+    "lon": 126.986388,
+    "area": "安國・北村",
+    "addr": "서울 종로구 계동길 37",
+    "access": "安國站附近，從文化中心起走平緩路段；不追最陡坡拍照點。",
+    "hours": "紅區遊客限制10:00–17:00；保持安靜",
+    "description": "實際有人居住的韓屋街區，與家人拍照後沿平地前往益善洞。",
+    "items": [
+      [
+        "街區散步",
+        "免費；私人住宅勿進入"
+      ]
+    ],
+    "refs": [
+      [
+        "首爾官方北村地圖",
+        "https://english.seoul.go.kr/wp-content/themes/seoul-e/assets/images/hanok/img/hanok-map-2-eng.pdf#page=2"
+      ],
+      [
+        "參觀限制提醒",
+        "https://english.visitseoul.net/announcements/13860/ENB013860"
+      ]
+    ],
+    "photo": {
+      "src": "https://cdn.emozak.co.kr/news/photo/202408/11731_27173_5136.jpg",
+      "source": "https://www.emozak.co.kr/news/articleView.html?idxno=11731",
+      "label": "北村文化中心韓屋大門"
+    }
+  },
+  "museum": {
+    "name": "國立民俗博物館",
+    "ko": "국립민속박물관",
+    "lat": 37.5815,
+    "lon": 126.979,
+    "area": "景福宮周邊",
+    "addr": "서울 종로구 삼청로 37",
+    "access": "景福宮區域內，室內雨雪備案。",
+    "hours": "參觀前確認館方當日時間",
+    "description": "韓國傳統生活文化館，適合冷天替代戶外長時間散步。",
+    "items": [
+      [
+        "常設展",
+        "一般免費；另查特殊展覽"
+      ]
+    ],
+    "refs": [
+      [
+        "館方資訊",
+        "https://www.nfm.go.kr/english/index.do"
+      ]
+    ],
+    "photo": {
+      "src": "https://data.si.re.kr/photos/files/img/06/06W01310Dc20000.jpg",
+      "source": "https://data.si.re.kr/photo/06W01310Dc20000",
+      "label": "博物館外觀"
+    }
+  },
+  "ikseon": {
+    "name": "益善洞韓屋街",
+    "ko": "익선동 한옥거리",
+    "lat": 37.573213,
+    "lon": 126.990586,
+    "area": "鐘路區",
+    "addr": "서울 종로구 수표로28길 21-12 일대",
+    "access": "安國站步行至益善洞；也可搭計程車至巷口，不必上坡。",
+    "hours": "各店營業時間不同",
+    "description": "老韓屋改造為咖啡廳、甜點及小店，安排坐下休息。",
+    "items": [
+      [
+        "街區參觀",
+        "免費"
+      ]
+    ],
+    "refs": [
+      [
+        "首爾市官方街區介紹",
+        "https://english.seoul.go.kr/ikseon-dong-hanok-street/"
+      ]
+    ],
+    "photo": {
+      "src": "https://i0.wp.com/wanderwithjin.com/wp-content/uploads/2019/07/wanderiwthjin_Discovering-Ikseon-dong_Madang-Flower.jpg?fit=1200%2C765&ssl=1",
+      "source": "https://wanderwithjin.com/2021/03/24/discovering-ikseondong-the-past-snap-shot-of-seoul/",
+      "label": "益善洞實際韓屋街景（無單一大門）"
+    }
+  },
+  "cafe": {
+    "name": "清水堂 韓屋咖啡（候選）",
+    "ko": "청수당 베이커리",
+    "lat": 37.573954,
+    "lon": 126.99003,
+    "area": "益善洞",
+    "addr": "서울 종로구 돈화문로11나길 31-9",
+    "access": "益善洞內，沿巷弄走到竹林、小石橋入口；排隊久就選其他同區咖啡。",
+    "hours": "不同來源營業時間有差異，下午可訪，出發前再確認",
+    "description": "特色竹林入口及韓屋氛圍，咖啡、蛋糕三人分享。",
+    "items": [
+      [
+        "石磨手沖咖啡",
+        "₩6,500起（NT$150）"
+      ],
+      [
+        "抹茶起司蛋糕",
+        "₩15,800（NT$363）"
+      ],
+      [
+        "草莓舒芙蕾蛋糕",
+        "₩19,800（NT$455）"
+      ]
+    ],
+    "refs": [
+      [
+        "指定店家菜單",
+        "https://www.daangn.com/kr/local-profile/%EC%B2%AD%EC%88%98%EB%8B%B9-%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC-qitnpnzz8rpk/"
+      ]
+    ],
+    "photo": {
+      "src": "https://www.konest.com/varimg/photogallery/Article_Photo/21032/big_400279.jpg",
+      "source": "https://www.konest.com/contents/gourmet_mise_detail.html?id=32887",
+      "label": "清水堂竹林石徑入口"
+    }
+  },
+  "insa": {
+    "name": "仁寺洞文化街",
+    "ko": "인사동 문화의 거리",
+    "lat": 37.5734,
+    "lon": 126.9849,
+    "area": "鐘路區",
+    "addr": "서울 종로구 인사동길 일대",
+    "access": "自益善洞平緩步行至仁寺洞，晚餐在街區南側。",
+    "hours": "各店營業時間不同",
+    "description": "傳統工藝、茶館、文創與韓國文化街景；看喜歡的再買。",
+    "items": [
+      [
+        "文化街散步",
+        "免費；購物不強制"
+      ]
+    ],
+    "refs": [
+      [
+        "首爾旅遊資訊",
+        "https://english.visitseoul.net/"
+      ]
+    ],
+    "photo": {
+      "src": "https://cf.creatrip.com/original/spot/undefined/pew72v3j9vlab5jf2qrmil9qu1g32067.jpeg",
+      "source": "https://creatrip.com/en/spot/14605",
+      "label": "文化街入口識別文字"
+    }
+  },
+  "galbi": {
+    "name": "江南麵屋 仁寺洞直營店 ★",
+    "ko": "강남면옥 인사직영점",
+    "lat": 37.572697,
+    "lon": 126.986931,
+    "area": "仁寺洞",
+    "addr": "서울 종로구 인사동길 18 1층",
+    "access": "仁寺洞步行即達；餐後可走到鐘路3街站，由3號線轉2號線回弘大。",
+    "hours": "參考11:00–21:00，出發前核對",
+    "description": "必吃韓式燉牛排骨，經典醬汁口味。三人分享中份加蒸餃。",
+    "items": [
+      [
+        "갈비찜 小份",
+        "₩55,000（NT$1,265）"
+      ],
+      [
+        "갈비찜 中份",
+        "₩67,000（NT$1,541）"
+      ],
+      [
+        "蒸餃",
+        "₩11,000（NT$253）"
+      ],
+      [
+        "三人建議",
+        "₩78,000（NT$1,794）"
+      ]
+    ],
+    "refs": [
+      [
+        "指定分店官方地址",
+        "https://xn--939au0g88jc8l.net/19"
+      ],
+      [
+        "仁寺店菜單",
+        "https://polle.com/place/1rGbxx/%EA%B0%95%EB%82%A8%EB%A9%B4%EC%98%A5"
+      ]
+    ],
+    "photo": {
+      "src": "https://pimg.1px.tw/masaharuwu/1715831329-1675776611-g.jpg",
+      "source": "https://feitravel.tw/blog/posts/5071183413",
+      "label": "仁寺洞分店門面（招牌電話與官方分店一致）"
+    }
+  },
+  "gwangjang": {
+    "name": "廣藏市場（彈性）",
+    "ko": "광장시장",
+    "lat": 37.5701,
+    "lon": 126.9998,
+    "area": "鐘路區",
+    "addr": "서울 종로구 종로32길 일대",
+    "access": "鐘路5街站附近，晚餐後體力允許才去。",
+    "hours": "各攤位不同；晚間可能收攤",
+    "description": "傳統市場美食與攤位氣氛。若飽了不再多吃，直接回弘大。",
+    "items": [],
+    "refs": [
+      [
+        "市場介紹",
+        "https://www.bring-you.info/en/gwangjang-market"
+      ]
+    ],
+    "photo": {
+      "src": "https://www.bring-you.info/imgs/2019/02/gwangjang-market-33-900x531.jpg",
+      "source": "https://www.bring-you.info/en/gwangjang-market",
+      "label": "市場入口招牌"
+    }
+  },
+  "pancake": {
+    "name": "順熙家綠豆煎餅（候選）",
+    "ko": "원조순희네빈대떡",
+    "lat": 37.570614,
+    "lon": 127.000744,
+    "area": "廣藏市場",
+    "addr": "서울 종로구 종로32길 5",
+    "access": "廣藏市場內，認準橘色原祖順熙家招牌。",
+    "hours": "約10:00–21:00，個別攤位可能調整",
+    "description": "綠豆煎餅、肉煎餅三人分食；不必吃生食。",
+    "items": [
+      [
+        "綠豆煎餅",
+        "₩6,000（NT$138）"
+      ],
+      [
+        "肉煎餅",
+        "₩4,000（NT$92）"
+      ]
+    ],
+    "refs": [
+      [
+        "店家照片與介紹",
+        "https://www.hanchao.com/contents/food_detail.html?id=10964"
+      ]
+    ],
+    "photo": {
+      "src": "https://www.hanchao.com/varimg/photogallery/Article_Photo/12123/big_322227.jpg",
+      "source": "https://www.hanchao.com/contents/food_detail.html?id=10964",
+      "label": "實際原祖順熙家市場攤位"
+    }
+  },
+  "pickup": {
+    "name": "弘大集合點候選 SEOUL PICK",
+    "ko": "서울 마포구 신촌로 28",
+    "lat": 37.557234,
+    "lon": 126.931104,
+    "area": "弘大",
+    "addr": "서울 마포구 신촌로 28",
+    "access": "KKday候選團公告新集合地址；從原住宿預留步行或短程叫車，依電子憑證為準。",
+    "hours": "尚未預訂，集合時間待通知",
+    "description": "不是已確認集合點；選定2/25 A方案團體後再按憑證出發。",
+    "items": [],
+    "refs": [
+      [
+        "KKday候選行程及集合公告",
+        "https://www.kkday.com/en/product/29022-seoul-vivaldi-park-snowy-land-tour-korea"
+      ]
+    ],
+    "photo": null
+  },
+  "nami": {
+    "name": "南怡島入島碼頭",
+    "ko": "남이섬 선착장",
+    "lat": 37.802954,
+    "lon": 127.525188,
+    "area": "京畿道・加平",
+    "addr": "경기 가평군 가평읍 북한강변로 1024",
+    "access": "跟團遊覽車前往加平碼頭，搭渡輪進島；返程同碼頭。",
+    "hours": "冬季活動12/24–2/28；渡輪依當日公告",
+    "description": "森林大道、河岸與冬季拍照區，步行平緩區域即可；自然積雪不保證。",
+    "items": [
+      [
+        "單買門票（含往返渡輪）",
+        "成人參考 ₩19,000（NT$437）；團費已含則不用另買"
+      ]
+    ],
+    "refs": [
+      [
+        "南怡島官方地址",
+        "https://namisum-en.imweb.me/INFO/?bmode=view&idx=165091245"
+      ],
+      [
+        "官方冬季活動",
+        "https://www.namisum.com/36/?bmode=view&idx=175752599"
+      ],
+      [
+        "官方訂票",
+        "https://namisum-en.imweb.me/51"
+      ]
+    ],
+    "photo": {
+      "src": "https://static.wixstatic.com/media/0505b9_192656b15df942bba720935f1e8b5a69~mv2.jpg/v1/fill/w_864%2Ch_688%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/0505b9_192656b15df942bba720935f1e8b5a69~mv2.jpg",
+      "source": "https://www.koreatodo.com/gapyeong-day-trip-nami-island",
+      "label": "加平入島碼頭實景"
+    }
+  },
+  "snowy": {
+    "name": "Vivaldi Park Snowy Land 雪樂園",
+    "ko": "비발디파크 스노위랜드",
+    "lat": 37.663269,
+    "lon": 127.691415,
+    "area": "江原道・洪川",
+    "addr": "강원특별자치도 홍천군 서면 한치골길 262",
+    "access": "團體接駁至 Vivaldi Park，依官方指示搭雪樂園纜車／入場；地圖標示度假區入口概略位置。",
+    "hours": "2026/11/27–2027/3/1；2/25預定09:00–18:00（依天候調整）",
+    "description": "A方案正式選定：一家三口玩雪盆、賞雪、合照。不安排滑雪課程；只使用符合自身體力與設施規定的雪道。",
+    "items": [
+      [
+        "官方平日入場原價",
+        "₩43,000（NT$989）；團費含門票時不重複買"
+      ],
+      [
+        "三人一日遊規劃預算",
+        "NT$5,400–8,400，非已確認報價"
+      ]
+    ],
+    "refs": [
+      [
+        "官方營運期間",
+        "https://www.sonohotelsresorts.com/snowyland/info"
+      ],
+      [
+        "官方原價",
+        "https://www.sonohotelsresorts.com/snowyland/discount"
+      ],
+      [
+        "官方交通",
+        "https://www.sonohotelsresorts.com/snowyland/location?isFooterFrom=Y"
+      ],
+      [
+        "候選中文團（選南怡島＋Snowy Land雙點）",
+        "https://www.kkday.com/en/product/29022-seoul-vivaldi-park-snowy-land-tour-korea"
+      ]
+    ],
+    "photo": {
+      "src": "https://image.kkday.com/v2/image/get/w_960%2Cc_fit%2Cq_55%2Cwm_auto/s1.kkday.com/product_18839/20180115055454_fHBiw/jpg",
+      "source": "https://www.pchometravel.com/ticket/V000005AISMQT038P25",
+      "label": "雪樂園纜車站入口實景"
+    }
+  },
+  "donsu": {
+    "name": "豚壽百 弘大直營店",
+    "ko": "돈수백 홍대직영점",
+    "lat": 37.556949,
+    "lon": 126.925277,
+    "area": "弘大",
+    "addr": "서울 마포구 홍익로6길 74 1층",
+    "access": "弘大入口站商圈，遊覽車返回後就近用餐。",
+    "hours": "參考24小時，現場確認",
+    "description": "冷天喝豬肉湯飯；雪地一日遊後簡單吃、早休息。",
+    "items": [
+      [
+        "豬肉湯飯",
+        "₩9,000（NT$207）"
+      ],
+      [
+        "豚壽百套餐",
+        "₩13,000（NT$299）"
+      ]
+    ],
+    "refs": [
+      [
+        "店家菜單",
+        "https://polle.com/place/3jJotu/%EB%8F%88%EC%88%98%EB%B0%B1"
+      ]
+    ],
+    "photo": {
+      "src": "https://www.konest.com/varimg/photogallery/Article_Photo/13249/big_338218.jpg",
+      "source": "https://www.konest.com/contents/gourmet_mise_detail.html?id=11070",
+      "label": "弘大直營店門面"
+    }
+  },
+  "seongsu": {
+    "name": "聖水站／創意街區",
+    "ko": "성수역",
+    "lat": 37.544444444444,
+    "lon": 127.05611111111,
+    "area": "聖水洞",
+    "addr": "서울 성동구 아차산로 성수역",
+    "access": "弘大入口站搭2號線直達聖水站，從3／4號出口散步。",
+    "hours": "各店營業時間不同",
+    "description": "工業改造街區、設計店、咖啡與快閃；以短時間散步為主。",
+    "items": [],
+    "refs": [
+      [
+        "首爾旅遊資訊",
+        "https://english.visitseoul.net/"
+      ]
+    ],
+    "photo": {
+      "src": "https://stat.ameba.jp/user_images/20241031/20/asaco-travel/f0/21/p/o1200090015504491011.png",
+      "source": "https://ameblo.jp/asaco-travel/entry-12873322899.html",
+      "label": "聖水洞街區實景（非車站出口）"
+    }
+  },
+  "neung": {
+    "name": "能洞水芹菜牛肉湯 聖水店",
+    "ko": "능동미나리 성수점",
+    "lat": 37.542762,
+    "lon": 127.053961,
+    "area": "聖水洞",
+    "addr": "서울 성동구 연무장길 42",
+    "access": "聖水站4號出口，延武場路步行約4–5分鐘。",
+    "hours": "參考平日09:30–24:00，週末09:00–24:00",
+    "description": "水芹牛肉湯飯、熟牛肉煎餅；避免點生牛肉。",
+    "items": [
+      [
+        "水芹牛肉湯飯",
+        "₩15,000（NT$345）"
+      ],
+      [
+        "三碗湯飯",
+        "₩45,000（NT$1,035）"
+      ],
+      [
+        "牛肉煎餅（加點）",
+        "依現場份量及價格"
+      ]
+    ],
+    "refs": [
+      [
+        "指定分店店家資訊",
+        "https://www.hanchao.com/contents/food_detail.html?id=34024"
+      ]
+    ],
+    "photo": {
+      "src": "https://www.hanchao.com/varimg/photogallery/Article_Photo/19780/big_365730.jpg",
+      "source": "https://www.hanchao.com/contents/food_detail.html?id=34024",
+      "label": "聖水分店綠色招牌門面"
+    }
+  },
+  "daelim": {
+    "name": "大林倉庫藝文咖啡",
+    "ko": "대림창고 갤러리",
+    "lat": 37.541825,
+    "lon": 127.056459,
+    "area": "聖水洞",
+    "addr": "서울 성동구 성수이로 78",
+    "access": "聖水站3號出口約304公尺；與旁邊74號 MUSINSA 店區別。",
+    "hours": "每日11:00–22:00（官方旅遊資料）",
+    "description": "舊米廠改造的紅磚展藝咖啡廳，坐下來休息約一小時。",
+    "items": [
+      [
+        "美式、咖啡拿鐵、Einspänner",
+        "每人預留 ₩8,000–15,000（NT$184–345，預算非現場定價）"
+      ]
+    ],
+    "refs": [
+      [
+        "首爾官方咖啡廳資訊",
+        "https://korean.visitseoul.net/restaurants/daelimchanggo/KOPf8jiyc"
+      ]
+    ],
+    "photo": {
+      "src": "https://cf.creatrip.com/original/blog/7330/o56zrmfw4e1ttadgago0oobc31vhcfqh.png",
+      "source": "https://creatrip.com/en/blog/7330/Daelim%20Changgo%20%7C%20Trendy%20Cafe%20in%20Seongsu",
+      "label": "大林倉庫咖啡入口"
+    }
+  },
+  "tamb": {
+    "name": "TAMBURINS 聖水旗艦店",
+    "ko": "탬버린즈 성수",
+    "lat": 37.544081,
+    "lon": 127.052833,
+    "area": "聖水洞",
+    "addr": "서울 성동구 연무장5길 8",
+    "access": "從大林倉庫沿街步行到延武場5街，認準大型建築外觀。",
+    "hours": "購物前確認官網當日時間",
+    "description": "特色香氛設計店，試香、參觀建築30分鐘即可，不一定買。",
+    "items": [
+      [
+        "O HAND CREAM CHAMO 30ml",
+        "₩39,000（NT$897，韓國官網價）"
+      ]
+    ],
+    "refs": [
+      [
+        "官方分店",
+        "https://www.tamburins.com/en/store/korea/"
+      ],
+      [
+        "官方商品",
+        "https://www.tamburins.com/en/item/S12500601/"
+      ]
+    ],
+    "photo": {
+      "src": "https://images.squarespace-cdn.com/content/v1/605d572bb11ec0469bd6e112/1715244103202-EXAI11IJ8CRK8LTEXHJC/TAMBURINS%2B5.jpg",
+      "source": "https://www.thesystemlab.com/work/tamburins",
+      "label": "建築設計方之聖水旗艦店外觀"
+    }
+  },
+  "forest": {
+    "name": "首爾林（晴天備選）",
+    "ko": "서울숲",
+    "lat": 37.5444,
+    "lon": 127.0377,
+    "area": "城東區",
+    "addr": "서울 성동구 뚝섬로 273",
+    "access": "聖水街區可短程叫車；回程依當地位置選2號線纛島站。",
+    "hours": "公園戶外全天開放；設施另有時間",
+    "description": "只走平坦短程，天氣冷或疲累就不去。",
+    "items": [
+      [
+        "入園",
+        "免費"
+      ]
+    ],
+    "refs": [
+      [
+        "韓國觀光公社",
+        "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=95429"
+      ]
+    ],
+    "photo": {
+      "src": "https://mediahub.seoul.go.kr/uploads/mediahub/2024/04/dYdIyoNWyPbsYdmHbooSXMZMdofJqkEj.jpg",
+      "source": "https://mediahub.seoul.go.kr/archives/2010950",
+      "label": "首爾林入口標誌"
+    }
+  },
+  "coex": {
+    "name": "COEX 星空圖書館（冷天備選）",
+    "ko": "별마당도서관",
+    "lat": 37.5103,
+    "lon": 127.0596,
+    "area": "江南區",
+    "addr": "서울 강남구 영동대로 513 코엑스몰 B1",
+    "access": "2號線聖水→三成站，循 COEX 商場指標；不必轉乘。",
+    "hours": "參考10:30–22:00",
+    "description": "開放式巨大書牆，免費參觀及拍照。不因進商場而增加購物。",
+    "items": [
+      [
+        "入場",
+        "免費；餐飲另計"
+      ]
+    ],
+    "refs": [
+      [
+        "首爾市官方介紹",
+        "https://tchinese.seoul.go.kr/coex%E6%98%9F%E7%A9%BA%E5%9C%96%E6%9B%B8%E9%A4%A8/"
+      ]
+    ],
+    "photo": {
+      "src": "https://tchinese.seoul.go.kr/wp-content/uploads/2022/03/starfield-library-COEX01.jpg",
+      "source": "https://tchinese.seoul.go.kr/coex%E6%98%9F%E7%A9%BA%E5%9C%96%E6%9B%B8%E9%A4%A8/",
+      "label": "圖書館開放式書牆區實景"
+    }
+  },
+  "hwang": {
+    "name": "黃곱 弘大烤牛腸",
+    "ko": "황곱",
+    "lat": 37.556726,
+    "lon": 126.926393,
+    "area": "弘大",
+    "addr": "서울 마포구 어울마당로 149 1층",
+    "access": "弘大入口站7、8號出口附近；從聖水搭2號線回弘大。",
+    "hours": "週五約15:00–24:00；候位規則當日確認",
+    "description": "綜合烤牛腸、炒飯，選全熟料理。若長時間候位改同區湯飯。",
+    "items": [
+      [
+        "綜合烤牛腸",
+        "₩26,000（NT$598）"
+      ],
+      [
+        "烤小腸",
+        "₩27,000（NT$621）"
+      ],
+      [
+        "炒飯",
+        "₩4,000（NT$92）"
+      ],
+      [
+        "三人預留",
+        "NT$1,800–2,300"
+      ]
+    ],
+    "refs": [
+      [
+        "指定分店菜單、地址及照片",
+        "https://www.diningcode.com/profile.php?rid=xKSqeVb9MW79"
+      ],
+      [
+        "價位參考",
+        "https://polle.com/place/3t6Xlh/%ED%99%A9%EA%B3%B1"
+      ]
+    ],
+    "photo": {
+      "src": "https://d12zq4w4guyljn.cloudfront.net/750_750_20250824004424_menu2_c9160102d488.webp",
+      "source": "https://www.diningcode.com/profile.php?rid=xKSqeVb9MW79",
+      "label": "指定店家菜單照片（門面尚未核對）"
+    }
+  },
+  "namdaemun": {
+    "name": "南大門市場",
+    "ko": "남대문시장",
+    "lat": 37.5593,
+    "lon": 126.9778,
+    "area": "中區",
+    "addr": "서울 중구 남대문시장 일대",
+    "access": "弘大搭2號線至市廳站再步行或短程計程車；直接叫車也可。",
+    "hours": "各攤不同；週六適合逛",
+    "description": "傳統市場街景、韓國襪子、海苔、零食與小物；不為購物趕行程。",
+    "items": [
+      [
+        "伴手禮",
+        "按包裝與現場標價比較，無固定價格"
+      ]
+    ],
+    "refs": [
+      [
+        "市場資訊",
+        "https://tw.trippose.com/tour/namdaemun-market"
+      ]
+    ],
+    "photo": {
+      "src": "https://img.trippose.com/thum/1064840/800/533",
+      "source": "https://tw.trippose.com/tour/namdaemun-market",
+      "label": "南大門市場6號入口"
+    }
+  },
+  "fish": {
+    "name": "希樂白帶魚",
+    "ko": "희락갈치",
+    "lat": 37.559933,
+    "lon": 126.977136,
+    "area": "南大門市場內",
+    "addr": "서울 중구 남대문시장길 22-6",
+    "access": "4號線會賢站6號出口約294公尺；市場內白帶魚巷。",
+    "hours": "官方07:00–21:00，週日休",
+    "description": "辣燉白帶魚、烤魚，三人分享；安排週六。",
+    "items": [
+      [
+        "辣燉白帶魚",
+        "約 ₩14,000（NT$322）"
+      ],
+      [
+        "綜合烤魚",
+        "約 ₩14,000（NT$322）"
+      ],
+      [
+        "三人預留",
+        "₩42,000（NT$966）"
+      ]
+    ],
+    "refs": [
+      [
+        "首爾官方菜單及地址",
+        "https://korean.visitseoul.net/restaurants/%ED%9D%AC%EB%9D%BD/KOP013055"
+      ]
+    ],
+    "photo": {
+      "src": "https://cf.creatrip.com/original/blog/5143/15616344234960.jpg",
+      "source": "https://creatrip.com/en/blog/5143",
+      "label": "白帶魚巷實景（含希樂招牌）"
+    }
+  },
+  "myeongdong": {
+    "name": "明洞商圈",
+    "ko": "명동거리",
+    "lat": 37.5626,
+    "lon": 126.9851,
+    "area": "中區",
+    "addr": "서울 중구 명동8길 일대",
+    "access": "由南大門市場步行或短程叫車，明洞站附近。",
+    "hours": "各店營業時間不同",
+    "description": "單純逛街及伴手禮精選，採買控制約1.5小時。",
+    "items": [],
+    "refs": [
+      [
+        "首爾旅遊資訊",
+        "https://english.visitseoul.net/"
+      ]
+    ],
+    "photo": {
+      "src": "https://nicolenaworld.com/nicolenaworld/wp-content/uploads/2025/01/Seoul-subway-myeongdong-station-1.jpg",
+      "source": "https://nicolenaworld.com/seoulstation-myeongdong-access/",
+      "label": "明洞站7號出入口街景"
+    }
+  },
+  "olive": {
+    "name": "OLIVE YOUNG Central 明洞店",
+    "ko": "올리브영 센트럴 명동 타운",
+    "lat": 37.561961,
+    "lon": 126.985343,
+    "area": "明洞",
+    "addr": "서울 중구 명동8길 27 엠플라자 B1–3층",
+    "access": "明洞站6號出口，M Plaza；不要走到明洞길53的另一家 Town。",
+    "hours": "官方參考10:00–22:30",
+    "description": "精選日常美妝、面膜、洗髮護髮與伴手禮，45–60分鐘。",
+    "items": [
+      [
+        "ROUND LAB 白樺防曬50ml",
+        "官網原價 ₩25,000（NT$575）；活動價曾 ₩17,500（NT$403）"
+      ],
+      [
+        "MEDIHEAL 面膜",
+        "預留 ₩1,000–3,000／片（NT$23–69）"
+      ],
+      [
+        "護唇、護髮、零食",
+        "按店內標價，不多買"
+      ]
+    ],
+    "refs": [
+      [
+        "官方指定分店",
+        "https://m.oliveyoung.co.kr/m/mtn/store/information/DF9C"
+      ],
+      [
+        "官網防曬參考商品",
+        "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000149135"
+      ]
+    ],
+    "photo": {
+      "src": "https://static.wixstatic.com/media/0505b9_cdcfb56797d34c98adf0a654b72127e4~mv2.jpg/v1/fill/w_980%2Ch_817%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/0505b9_cdcfb56797d34c98adf0a654b72127e4~mv2.jpg",
+      "source": "https://www.koreatodo.com/olive-young-myeongdong-seoul",
+      "label": "M Plaza Central 明洞 Town 正確分店門面"
+    }
+  },
+  "cable": {
+    "name": "南山纜車下站",
+    "ko": "남산케이블카",
+    "lat": 37.556167,
+    "lon": 126.983837,
+    "area": "南山",
+    "addr": "서울 중구 소파로 83",
+    "access": "明洞搭短程計程車到纜車下站（소파로 83），避免從明洞徒步爬坡。",
+    "hours": "10:00–23:00；依天候及運轉狀況",
+    "description": "上下山搭同一纜車。週六候位久、雨雪強風或低能見度就取消。",
+    "items": [
+      [
+        "成人來回",
+        "₩15,000（NT$345）"
+      ],
+      [
+        "三人來回",
+        "₩45,000（NT$1,035）"
+      ]
+    ],
+    "refs": [
+      [
+        "韓國觀光公社纜車票價",
+        "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=96828"
+      ]
+    ],
+    "photo": {
+      "src": "https://cdn.shopify.com/s/files/1/0609/9376/5551/files/namsan-feat-cable-car-seoul18.jpg?v=1739860468",
+      "source": "https://seoulshopper.com/blogs/attraction/namsan-feat-cable-car",
+      "label": "纜車下站外觀"
+    }
+  },
+  "tower": {
+    "name": "N首爾塔",
+    "ko": "N서울타워",
+    "lat": 37.5512,
+    "lon": 126.9882,
+    "area": "南山",
+    "addr": "서울 용산구 남산공원길 105",
+    "access": "搭南山纜車後步行至塔廣場；短坡、階梯依體力。",
+    "hours": "展望台依官網當天公告",
+    "description": "塔外廣場可看市景，天候清楚再考慮購買展望台票。",
+    "items": [
+      [
+        "塔外廣場",
+        "免費"
+      ],
+      [
+        "展望台成人",
+        "₩29,000（NT$667，另計）"
+      ]
+    ],
+    "refs": [
+      [
+        "官方展望台票價",
+        "https://www.nseoultower.co.kr/eng/visit/use2.asp"
+      ]
+    ],
+    "photo": {
+      "src": "https://japanese.visitseoul.net/comm/getImage?fileNo=4&fileTy=MEDIA&parentSn=68275&srvcId=MEDIA&thumbTy=L",
+      "source": "https://japanese.visitseoul.net/attractions/namsan-seoul-tower-jp/JPP000036",
+      "label": "首爾塔 Plaza 入口"
+    }
+  },
+  "crab": {
+    "name": "Odarijip 明洞本店 醬蟹 ★",
+    "ko": "오다리집 간장게장 명동점",
+    "lat": 37.561431,
+    "lon": 126.983459,
+    "area": "明洞",
+    "addr": "서울 중구 명동8나길 28 2–3층",
+    "access": "明洞站5號出口約209公尺；從纜車下站返回明洞。",
+    "hours": "08:10–24:00 參考",
+    "description": "必吃醬蟹。先問能否點一份醬蟹及兩份熟食、是否有最低點餐；不能混點就選有熟食的同區替代餐廳。生醃蟹有食源感染風險，熟食較安全。",
+    "items": [
+      [
+        "醬油蟹1人份",
+        "₩30,000–40,800（NT$690–938，依大小）"
+      ],
+      [
+        "熟食韓牛／豬五花",
+        "確認當日供應及價格後再點"
+      ]
+    ],
+    "refs": [
+      [
+        "首爾官方指定地址及熟食",
+        "https://korean.visitseoul.net/citycenter/%EC%98%A4%EB%8B%A4%EB%A6%AC%EC%A7%91/KOP011944"
+      ],
+      [
+        "最新公開菜單",
+        "https://www.diningcode.com/profile.php?rid=OQCa3TaXRnLR"
+      ],
+      [
+        "食品安全",
+        "https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely"
+      ]
+    ],
+    "photo": {
+      "src": "https://stat.ameba.jp/user_images/20230421/18/travel-sometimes-btsjin/28/24/j/o1512201615273598196.jpg",
+      "source": "https://ameblo.jp/travel-sometimes-btsjin/entry-12799642711.html",
+      "label": "本店二、三樓招牌，舊照片一樓店舖可能更替"
+    }
+  },
+  "spa": {
+    "name": "SPAREX 東大門汗蒸幕",
+    "ko": "스파렉스 굿모닝시티점",
+    "lat": 37.56743,
+    "lon": 127.008201,
+    "area": "東大門",
+    "addr": "서울 중구 장충단로 247 굿모닝시티 B3–B4",
+    "access": "明洞站4號線→東大門歷史文化公園站13號出口；回程搭2號線回弘大。",
+    "hours": "24小時參考；當天確認營運",
+    "description": "男女浴區分開，共同汗蒸區穿汗蒸服；依身體狀況短時間休息、補水。",
+    "items": [
+      [
+        "日間成人",
+        "₩14,000（NT$322）"
+      ],
+      [
+        "夜間成人",
+        "₩16,000（NT$368）"
+      ],
+      [
+        "三人夜間",
+        "₩48,000（NT$1,104）"
+      ]
+    ],
+    "refs": [
+      [
+        "汗蒸幕地址與價格參考",
+        "https://www.lguplus.com/korea-sim/kor/pc/support/blog/korea_jjimjilbang_guide"
+      ]
+    ],
+    "photo": {
+      "src": "https://media.triple.guide/triple-cms/q_70%2Cf_auto/e95321de-ca01-47d5-83c9-367e6087a884",
+      "source": "https://world.nol.com/ja/tna/products/eba18fa6-81fb-456a-8170-73a6577a27bd",
+      "label": "地下汗蒸幕實際入口"
+    }
+  },
+  "yeonnam": {
+    "name": "延南洞 京義線森林公園",
+    "ko": "경의선숲길 연남동",
+    "lat": 37.557721,
+    "lon": 126.926535,
+    "area": "弘大・延南洞",
+    "addr": "서울 마포구 양화로 188 일대",
+    "access": "弘大入口站3號出口附近，退房後短程散步。",
+    "hours": "戶外公園；店家各自營業",
+    "description": "舊鐵道改造的城市公園，留時間享受最後一個上午，不專程跨區。",
+    "items": [
+      [
+        "散步",
+        "免費"
+      ]
+    ],
+    "refs": [
+      [
+        "首爾官方公園資訊",
+        "https://english.visitseoul.net/area/Gyeongui-Line-Forest-Park/ENP037160"
+      ]
+    ],
+    "photo": {
+      "src": "https://www.yuhan-kimberly.co.kr/data/editor/20190919041853288033104.png",
+      "source": "https://www.yuhan-kimberly.co.kr/Newsroom/YkstoryView/1015",
+      "label": "京義線森林公園實際路標"
+    }
+  },
+  "eel": {
+    "name": "風川鰻魚 延南店",
+    "ko": "풍천장어 연남점",
+    "lat": 37.559619,
+    "lon": 126.921577,
+    "area": "延南洞",
+    "addr": "서울 마포구 동교로27길 39 1층",
+    "access": "弘大入口站2號出口約6分鐘；用餐後回住宿取行李。",
+    "hours": "11:30–22:50；15:30–16:30休息",
+    "description": "新鮮炭烤鰻魚有代烤，朋友推薦美食。最後一天若候位久立即改同區熟食。",
+    "items": [
+      [
+        "鰻魚2條",
+        "₩68,000（NT$1,564）"
+      ],
+      [
+        "加1條",
+        "₩34,000（NT$782）"
+      ],
+      [
+        "麵線",
+        "₩6,000（NT$138）"
+      ]
+    ],
+    "refs": [
+      [
+        "分店價格與服務",
+        "https://eatrank.co.kr/%EB%A7%A4%EC%9E%A5/%ED%92%8D%EC%B2%9C%EC%9E%A5%EC%96%B4-%EC%97%B0%EB%82%A8%EC%A0%90"
+      ]
+    ],
+    "photo": {
+      "src": "https://pimg.1px.tw/tsukiito05/1705647001-1151656752-g.jpg",
+      "source": "https://tsukiito05.pixnet.net/blog/posts/9576156044",
+      "label": "延南店門面實景（2024年資料，招牌可能更新）"
+    }
+  }
 };
-const e=(time,title,detail,type,place=null)=>({time,title,detail,type,place});
 const DAYS=[
-{
- date:"2/23",weekday:"二",short:"弘大暖身",icon:"🛬",title:"抵達首爾・弘大暖身",subtitle:"第一天不跨區，先安頓再去吃烤肉。",tip:"到達時間依機票為準。入住時間 15:00–23:00；提前抵達先確認能否寄放行李。",
- a:[
- e("抵達後","機場 → 弘大","依實際航班與機場選擇機場鐵路或其他交通；先處理交通卡、韓元與網路。","交通","home"),
- e("15:00 後","住宿寄放／入住","Check-in 15:00–23:00；弘大入口站 1 號出口步行約 1 分鐘。","住宿","home"),
- e("傍晚","弘大主商圈・R3 時尚街","服飾、美妝、拍貼、藥妝；不必第一天跨區。","購物","hongdae"),
- e("晚餐","韓式專人代烤烤肉","挑弘大步行可回住宿、能協助代烤的店，不強求名店。","美食","hongdae"),
- e("飯後","弘大夜逛／延南洞","依體力散步，糖餅、魚板等看到就分食。","散步","yeonnam")],
- b:[e("抵達後","機場 → 弘大","依實際航班與機場選擇交通。","交通","home"),e("15:00 後","入住・休息","確認寄放後先安頓。","住宿","home"),e("傍晚","AK PLAZA 弘大","雪大或強風就改室內購物、咖啡、美妝。","購物","ak"),e("晚餐","弘大烤肉或熱湯飯","吃完就回住宿，避免戶外久站。","美食","hongdae")],
- transport:[["機場 → 弘大","交通方式依機票上的機場及實際抵達時間確認；弘大入口站 1 號出口為基地。"],["弘大步行商圈","住宿 → 弘大主街 → R3 時尚街一帶 → 延南洞；累了直接回家。"]],
- food:[["主選","韓式代烤烤肉","選弘大附近，可代烤、步行順路。"],["備案","熱湯飯、魚板、糖餅","遇到排隊、風雪就保留同區熟食。"]]
-},
-{
- date:"2/24",weekday:"三",short:"古宮・市場",icon:"🏯",title:"古宮・北村・市場吃貨日",subtitle:"景福宮 → 北村 → 廣藏市場 → 東大門",tip:"北村僅走代表路段，尊重居民並留意參觀限制；風雪時縮短或取消北村，不為名店久候。",
- a:[e("08:00","弘大早餐","湯飯、吐司或咖啡麵包，不排長隊。","美食","home"),e("08:45","弘大 → 景福宮","Line 2 至乙支路三街轉 Line 3，前往景福宮站；以站內月台方向為準。","交通","palace"),e("09:30–11:00","景福宮","安排冬季古宮精華；韓服體驗依天氣及體力決定。","景點","palace"),e("11:10–12:00","北村韓屋村","只走精華路段，不完整爬坡。","景點","bukchon"),e("12:00–13:00","安國咖啡休息","Artist Bakery 排隊短就吃；長隊改外帶或附近咖啡。","美食","anguk"),e("13:00–14:30","仁寺洞／益善洞","傳統小店、茶館、韓屋街；午餐保持輕量。","逛街","insa"),e("15:00–16:30","廣藏市場","綠豆煎餅、飯捲、年糕、魚板，三人分食。","美食","gwangjang"),e("17:00–18:30","DDP／東大門","拍照、逛街、消化。","景點","ddp"),e("19:00","東大門一隻雞","在一隻雞街選順路且評價穩定的店。","美食","chicken"),e("21:00 後","回弘大","由東大門一帶搭 Line 2 回弘大入口站；累可叫車。","交通","home")],
- b:[e("08:00","弘大早餐","快速早餐，不排隊。","美食","home"),e("09:30–10:30","景福宮（視天候）","風雪太大則縮短戶外參觀。","景點","palace"),e("10:40–12:00","國立民俗博物館","以室內展館為主，出發前確認營業。","景點","museum"),e("12:00–14:30","安國／仁寺洞","改室內咖啡、熱湯和韓屋小店；北村取消或縮短。","美食","insa"),e("15:00–16:00","廣藏市場短版","市場熟食分食，不在寒風中排隊。","美食","gwangjang"),e("17:00–18:30","DDP 室內展區／東大門","依當日開放狀況安排室內店。","逛街","ddp"),e("19:00","熱湯晚餐","一隻雞，或同區熱雞湯、熟食。","美食","chicken"),e("21:00 前後","回弘大","雪天優先地鐵或叫車。","交通","home")],
- transport:[["弘大 → 景福宮","Line 2 → 乙支路三街 → Line 3 景福宮站。"],["古宮區 → 市場","景福宮、北村、仁寺洞／益善洞以步行或短程公車串聯。"],["東大門 → 弘大","搭 Line 2，或依所在位置與天氣叫車。"]],
- food:[["主選","廣藏市場分食＋一隻雞","綠豆煎餅、飯捲、糖餅，晚餐留給熱雞湯。"],["備案","無垢屋熱雞湯／同區熟食","餐廳候位和地點需出發前查證，別為一餐跨城。"]]
-},
-{
- date:"2/25",weekday:"四",short:"滑雪體驗",icon:"⛷️",title:"滑雪・玩雪一日",subtitle:"一日遊接駁與滑雪場仍待選定",tip:"前一晚準備防水手套、雪襪及備用乾襪。不要先鎖集合時間：依最終滑雪團確認雪場、接駁與租借裝備。",
- a:[e("清晨","住宿附近快速早餐","便利店飯糰、三明治、熱飲；集合優先。","美食","home"),e("待確認","前往滑雪團集合點","依最終預訂集合地點、接駁時間和行前通知為準。","交通"),e("白天","滑雪／玩雪體驗","初學者以教練與雪場安全規則為準，安排暖身、休息。","體驗"),e("午餐","滑雪場內用餐","以熱食和補水為主，不追名店。","美食"),e("傍晚","回首爾（依接駁）","以實際團體接駁時間為準。","交通","home"),e("晚餐","弘大烤牛腸／熱湯飯","有體力就吃烤牛腸，累了吃熱湯後早休息。","美食","hongdae")],
- b:[e("08:30","弘大早餐","雪場取消改全天室內行程。","美食","home"),e("10:00–12:00","COEX 星空圖書館","搭 Line 2 至三成站，看書牆及商場。","景點","coex"),e("12:00–13:30","COEX 午餐","商場熟食、熱湯。","美食","coex"),e("13:30–16:30","水族館或室內購物","水族館需確認票價及開放時間，購物作彈性替代。","體驗","aquarium"),e("18:00","商場晚餐","就近用餐，不跨城。","美食","coex"),e("20:00 前後","回弘大","Line 2 或依天候叫車。","交通","home")],
- transport:[["滑雪接駁","雪場及集合點未敲定，安排確認後再補精確時間及地圖。"],["取消時","弘大入口站 → 三成站（Line 2）→ COEX；亦可另選樂天世界 Mall。"]],
- food:[["主選","雪場熱食＋弘大烤牛腸","滑雪後按體力決定。"],["備案","湯飯","累了就回住宿附近簡單吃。"]]
-},
-{
- date:"2/26",weekday:"五",short:"聖水潮流",icon:"🛍️",title:"聖水潮流・咖啡・吃貨日",subtitle:"潮牌、快閃、香氛與首爾林",tip:"快閃活動與品牌可能變動；出發前 14 天再次更新。夢炭須候位合理且動線順才去，否則選聖水同區代烤烤肉。",
- a:[e("08:30","弘大早餐","湯飯、吐司或麵包咖啡。","美食","home"),e("10:00–13:00","聖水購物第一段","聖水站周邊：潮牌、選物、快閃、美妝。","購物","seongsu"),e("13:00","聖水午餐","代烤肉／水芹菜牛肉湯／同區韓食。","美食","yeonmujang"),e("14:00–17:30","延武場路購物＋咖啡","香氛、品牌旗艦及咖啡；獵奇年糕可分食。","購物","yeonmujang"),e("天氣好","首爾林 20–30 分鐘","只當加碼，有暖陽才延伸散步。","散步","forest"),e("18:00 後","聖水晚餐","代烤韓式烤肉或同區韓食；不為名店排隊 2 小時。","美食","seongsu"),e("晚上","回弘大","可補牛腸或甜點，再回住宿。","交通","home")],
- b:[e("08:30","弘大早餐","簡單吃完再出發。","美食","home"),e("10:00–13:00","聖水室內購物","快閃、潮牌、選物、美妝，取消戶外散步。","購物","seongsu"),e("13:00","熱湯或烤肉午餐","選同區順路店。","美食","yeonmujang"),e("14:00–17:30","咖啡與室內旗艦店","不安排首爾林；雪勢大可提早回弘大商場。","購物","yeonmujang"),e("18:00 後","聖水或弘大晚餐","視交通狀況選擇順路餐廳。","美食","home")],
- transport:[["弘大 → 聖水","Line 2 直達聖水站。"],["聖水購物路線","聖水站 → 延武場路品牌密集區 → 咖啡 → 首爾林方向（選擇性）。"],["回弘大","地鐵 Line 2；若從首爾林出發，請用 Naver 查即時轉乘。"]],
- food:[["主選","代烤肉、水芹菜牛肉湯","同區韓食優先；點心可分食。"],["備案","熱湯飯／弘大烤牛腸","夢炭候位太長，直接放棄改附近店。"]]
-},
-{
- date:"2/27",weekday:"六",short:"明洞・南山",icon:"🗼",title:"南大門・明洞・南山",subtitle:"美妝購物、白帶魚、首爾塔與汗蒸幕",tip:"能見度不佳、濃霧、大雪或強風就不上塔。汗蒸幕候選未確定，請先查營業時間與當日交通。",
- a:[e("08:30","弘大輕早餐","留胃給白帶魚早午餐。","美食","home"),e("10:00","南大門市場","市場內購物，走白帶魚街順路。","購物","namdaemun"),e("10:45–12:00","白帶魚料理","選順路店，不必綁單一名店。","美食","fish"),e("12:30–16:00","明洞購物","美妝→服飾鞋包→伴手禮；戰利品多可找置物櫃。","購物","myeongdong"),e("16:00–17:15","醬蟹／熟食晚午餐","媽媽可選醬蟹，爸爸和女兒選熟食；全家都要有可吃的選項。","美食","myeongdong"),e("17:30 後","N 首爾塔","依天氣及交通選南山公車、纜車等；能見度好才上塔。","景點","tower"),e("20:00 後","汗蒸幕","候選待確認；烤蛋、甜米露，簡單宵夜。","體驗"),e("晚間","回弘大","太晚、下雪或戰利品多就叫車。","交通","home")],
- b:[e("08:30","弘大輕早餐","留胃給市場早午餐。","美食","home"),e("10:00–12:00","南大門市場＋白帶魚","縮短戶外停留，優先吃白帶魚。","美食","namdaemun"),e("12:30–16:00","明洞室內購物","美妝、服飾、鞋包、伴手禮。","購物","myeongdong"),e("16:00–17:15","醬蟹／熟食","選有三人都能吃的餐廳。","美食","myeongdong"),e("17:30 後","咖啡／甜點","取消南山首爾塔，延長明洞室內休息。","美食","myeongdong"),e("19:00 後","汗蒸幕","營業與地點待確認。","體驗"),e("晚間","回弘大","雪天優先叫車或地鐵。","交通","home")],
- transport:[["弘大 → 南大門","地鐵到市中心後步行；使用 Naver 查當日出口與轉乘。"],["南大門 → 明洞","步行串聯市場及美妝商圈。"],["明洞 → 南山","視當日規則搭公車或纜車，出發前查營運；回程依汗蒸幕地點安排。"]],
- food:[["主選","白帶魚＋醬蟹／熟食","南大門上午；明洞晚午餐。"],["備案","明洞熟食、咖啡及甜點","如遇風雪提前去汗蒸幕，選全家都能吃的店。"]]
-},
-{
- date:"2/28",weekday:"日",short:"弘大・返台",icon:"✈️",title:"弘大補貨・開心返台",subtitle:"最後採買，不跨區；實際離開時間以航班為準。",tip:"退房最晚 11:00。按機場、起飛時間、航空公司報到及行李狀況反推離開弘大時間；若早班機就取消採買。",
- a:[e("08:00","最後一次韓式早餐","湯飯、醒酒湯或吐司擇一，視航班調整。","美食","home"),e("09:00–10:30","弘大最後採買","Olive Young、零食、服飾與伴手禮，視店家營業與航班。","購物","hongdae"),e("11:00 前","退房","依航班決定是否可寄放行李或直接前往機場。","住宿","home"),e("離開前","遺珠補吃（可選）","只有時間與動線允許才吃；不要跨區。","美食","hongdae"),e("依航班","弘大 → 機場","預留冬季交通與行李時間，實際機場依電子機票。","交通","home")],
- b:[e("依航班","早餐／退房準備","取消採買；打包行李、確認證件。","住宿","home"),e("11:00 前","完成退房","若機票要求更早，請提前退房。","住宿","home"),e("依航班","前往機場","遇大雪或交通延誤時增加預留時間。","交通","home")],
- transport:[["弘大 → 機場","依實際航班及機場確認交通方式，不先填未核對的起飛時間。"],["最後採買","住宿附近步行；回程日不去遠區。"]],
- food:[["主選","韓式湯飯／醒酒湯","最後一餐簡單吃。"],["備案","機場熱食或便利商店","優先準時抵達機場。"]]
-}
+  {
+    "date": "2/23",
+    "weekday": "二",
+    "short": "弘大初體驗",
+    "icon": "🛬",
+    "title": "抵達首爾・弘大初體驗",
+    "subtitle": "抵達、獵奇年糕、精選服飾、專人代烤；第一天不跨遠區。",
+    "tip": "依原訂 BR170 07:05–10:30 第一航廈，抵達後先處理網路與交通卡。入住15:00起；行李能否提前寄放請先問住宿。購物45–60分鐘，遇延誤先入住再補吃年糕。",
+    "a": [
+      {
+        "id": "flight",
+        "time": "07:05–10:30",
+        "title": "桃園 → 仁川 T1",
+        "detail": "BR170；韓國比台灣快1小時。入境、領行李、交通卡及網路。",
+        "type": "交通",
+        "place": null,
+        "priority": ""
+      },
+      {
+        "id": "airport",
+        "time": "12:00–13:30",
+        "title": "AREX 普通列車 → 弘大",
+        "detail": "不要搭不停弘大的特快列車；搭普通車到弘大入口站，1號出口。時間預留，比計畫早或晚都可。",
+        "type": "交通",
+        "place": "home",
+        "priority": ""
+      },
+      {
+        "id": "tteok",
+        "time": "13:30–14:30",
+        "title": "⭐ 獵奇年糕 弘大店",
+        "detail": "全家必吃；三人同鍋分享、選最低辣度。若航班延誤，移至雪場日返程備補。",
+        "type": "美食",
+        "place": "yupdduk",
+        "priority": "必吃"
+      },
+      {
+        "id": "checkin",
+        "time": "15:00–16:00",
+        "title": "原住宿入住、休息",
+        "detail": "Hongdae Residence-2 維持不變；原訂15:00–23:00入住。",
+        "type": "住宿",
+        "place": "home",
+        "priority": ""
+      },
+      {
+        "id": "street",
+        "time": "16:00–16:30",
+        "title": "弘大街區散步",
+        "detail": "感受街頭文化，熟悉超商與住宿周邊。",
+        "type": "散步",
+        "place": "hongdae",
+        "priority": ""
+      },
+      {
+        "id": "shop",
+        "time": "16:30–17:30",
+        "title": "MUSINSA STANDARD 弘大",
+        "detail": "基本款實穿衣物；最多60分鐘，喜歡再買。",
+        "type": "購物",
+        "place": "musinsa",
+        "priority": ""
+      },
+      {
+        "id": "bbq",
+        "time": "18:00–19:30",
+        "title": "육지 專人代烤烤肉",
+        "detail": "搭2號線一站至合井3號出口或短程叫車；三人分享綜合拼盤。",
+        "type": "美食",
+        "place": "yookji",
+        "priority": ""
+      },
+      {
+        "id": "rest",
+        "time": "20:00",
+        "title": "回住宿、超商採買",
+        "detail": "晚間休息，方便明早出發。",
+        "type": "住宿",
+        "place": "home",
+        "priority": ""
+      }
+    ],
+    "b": [
+      {
+        "id": "airport",
+        "time": "抵達後",
+        "title": "仁川 → 弘大",
+        "detail": "AREX普通車；遇延誤先安頓。",
+        "type": "交通",
+        "place": "home",
+        "priority": ""
+      },
+      {
+        "id": "checkin",
+        "time": "15:00後",
+        "title": "入住、休息",
+        "detail": "先寄放並確認住宿。",
+        "type": "住宿",
+        "place": "home",
+        "priority": ""
+      },
+      {
+        "id": "tteok",
+        "time": "有空時",
+        "title": "⭐ 獵奇年糕",
+        "detail": "可以外帶；如果太晚排到2/25或2/28彈性餐。",
+        "type": "美食",
+        "place": "yupdduk",
+        "priority": "必吃"
+      },
+      {
+        "id": "bbq",
+        "time": "18:00",
+        "title": "代烤烤肉或豬肉湯飯",
+        "detail": "近距離交通，取消購物與戶外散步。",
+        "type": "美食",
+        "place": "yookji",
+        "priority": ""
+      },
+      {
+        "id": "rest",
+        "time": "20:00",
+        "title": "返回住宿",
+        "detail": "整理衣物，早休息。",
+        "type": "住宿",
+        "place": "home",
+        "priority": ""
+      }
+    ],
+    "transport": [
+      [
+        "機場 → 弘大",
+        "第一航廈搭 AREX 普通車（All-stop，非 Express），抵達弘大入口站→1號出口。預留入境、安檢、行李時間。"
+      ],
+      [
+        "弘大 ↔ 合井",
+        "弘大入口站（2號線）→合井站（往合井方向，1站）→3號出口步行約5分鐘至육지。回程原路；累就叫車。"
+      ],
+      [
+        "當地步行",
+        "住宿→獵奇年糕→住宿休息→弘大步行街→Musinsa；每站點位及地址可直接開 Naver。"
+      ]
+    ],
+    "food": [
+      [
+        "必吃",
+        "獵奇年糕",
+        "₩14,000起（NT$322）；3人分享，最低辣度。",
+        "yupdduk"
+      ],
+      [
+        "晚餐",
+        "육지 代烤烤肉",
+        "三人 NT$1,600–2,100；綜合拼盤、豬排骨。",
+        "yookji"
+      ],
+      [
+        "購物",
+        "MUSINSA STANDARD",
+        "T恤官網原價 ₩19,900；購物最多1小時。",
+        "musinsa"
+      ]
+    ]
+  },
+  {
+    "date": "2/24",
+    "weekday": "三",
+    "short": "古宮・韓屋",
+    "icon": "🏯",
+    "title": "古宮・北村・韓屋文化",
+    "subtitle": "土俗村蔘雞湯＋燉牛排骨，廣藏市場只作彈性備案。",
+    "tip": "土俗村正式取代陳玉華。北村僅走平坦代表路段，遵守居民區規定；廣藏市場可取消，不為名店排長隊。安國至益善洞及仁寺洞餐廳的定點步行約1.2公里，不含北村、購物與停留。",
+    "a": [
+      {
+        "id": "breakfast",
+        "time": "08:30–09:15",
+        "title": "EGGDROP 韓式早餐",
+        "detail": "快速吐司和咖啡；如隊伍太長就外帶。",
+        "type": "美食",
+        "place": "egg",
+        "priority": ""
+      },
+      {
+        "id": "transit",
+        "time": "09:15–10:00",
+        "title": "弘大 → 景福宮",
+        "detail": "2號線→乙支路3街轉3號線→景福宮站5號出口。",
+        "type": "交通",
+        "place": "palace",
+        "priority": ""
+      },
+      {
+        "id": "palace",
+        "time": "10:00–11:30",
+        "title": "景福宮",
+        "detail": "冬季重點參觀；守門將交接依公告（不為儀式等太久）。",
+        "type": "景點",
+        "place": "palace",
+        "priority": ""
+      },
+      {
+        "id": "tosok",
+        "time": "11:45–13:00",
+        "title": "土俗村蔘雞湯",
+        "detail": "經典韓屋蔘雞湯；三人可各點一碗。",
+        "type": "美食",
+        "place": "tosok",
+        "priority": "已定案"
+      },
+      {
+        "id": "bukchon",
+        "time": "13:30–14:15",
+        "title": "北村韓屋村",
+        "detail": "景福宮站3號線→安國一站，從文化中心走較平坦街區。",
+        "type": "景點",
+        "place": "bukchon",
+        "priority": ""
+      },
+      {
+        "id": "ikseon",
+        "time": "14:30–15:45",
+        "title": "益善洞韓屋咖啡廳",
+        "detail": "推薦清水堂，若排隊久改附近韓屋咖啡；重點是坐下休息。",
+        "type": "美食",
+        "place": "cafe",
+        "priority": ""
+      },
+      {
+        "id": "insa",
+        "time": "16:00–17:15",
+        "title": "仁寺洞文化街",
+        "detail": "傳統茶館、工藝小店，以散步及文化體驗為主。",
+        "type": "景點",
+        "place": "insa",
+        "priority": ""
+      },
+      {
+        "id": "galbi",
+        "time": "17:30–18:45",
+        "title": "⭐ 江南麵屋燉牛排骨",
+        "detail": "必吃：中份牛排骨加蒸餃三人共享。",
+        "type": "美食",
+        "place": "galbi",
+        "priority": "必吃"
+      },
+      {
+        "id": "market",
+        "time": "19:00–20:00",
+        "title": "廣藏市場（選擇性）",
+        "detail": "如果還有體力再逛；綠豆煎餅分食，已飽就跳過。",
+        "type": "逛街",
+        "place": "pancake",
+        "priority": "可取消"
+      },
+      {
+        "id": "rest",
+        "time": "20:30",
+        "title": "回弘大",
+        "detail": "仁寺洞→鐘路3街站轉3號線至乙支路3街、再轉2號線；若已到廣藏市場，依所在站即時查路線。",
+        "type": "交通",
+        "place": "home",
+        "priority": ""
+      }
+    ],
+    "b": [
+      {
+        "id": "breakfast",
+        "time": "08:30",
+        "title": "EGGDROP 或超商早餐",
+        "detail": "先吃飽再出發。",
+        "type": "美食",
+        "place": "egg",
+        "priority": ""
+      },
+      {
+        "id": "palace",
+        "time": "10:00",
+        "title": "景福宮短版",
+        "detail": "下雪縮短；大風取消外部。",
+        "type": "景點",
+        "place": "palace",
+        "priority": ""
+      },
+      {
+        "id": "museum",
+        "time": "10:30–11:30",
+        "title": "國立民俗博物館",
+        "detail": "室內文化體驗。",
+        "type": "景點",
+        "place": "museum",
+        "priority": ""
+      },
+      {
+        "id": "tosok",
+        "time": "11:45–13:00",
+        "title": "土俗村蔘雞湯",
+        "detail": "正式保留。",
+        "type": "美食",
+        "place": "tosok",
+        "priority": "已定案"
+      },
+      {
+        "id": "ikseon",
+        "time": "13:30–15:30",
+        "title": "益善洞韓屋咖啡",
+        "detail": "取消北村坡道、室內休息。",
+        "type": "美食",
+        "place": "cafe",
+        "priority": ""
+      },
+      {
+        "id": "galbi",
+        "time": "17:30",
+        "title": "⭐ 江南麵屋燉牛排骨",
+        "detail": "保持必吃餐次。",
+        "type": "美食",
+        "place": "galbi",
+        "priority": "必吃"
+      },
+      {
+        "id": "rest",
+        "time": "19:30",
+        "title": "返回弘大",
+        "detail": "取消市場，地鐵或短程叫車。",
+        "type": "交通",
+        "place": "home",
+        "priority": ""
+      }
+    ],
+    "transport": [
+      [
+        "弘大 → 景福宮",
+        "2號線往新村、市廳方向→乙支路3街→轉3號線往安國、景福宮方向→景福宮站5號出口。土俗村靠2號出口。"
+      ],
+      [
+        "景福宮 → 安國",
+        "飯後由景福宮站搭3號線往安國，1站；北村文化中心平緩街區，再步行益善洞及仁寺洞。"
+      ],
+      [
+        "返回弘大",
+        "仁寺洞由鐘路3街站搭3號線往乙支路3街，轉2號線往市廳、新村、弘大；如臨時去了廣藏市場，Naver查即時出口。"
+      ]
+    ],
+    "food": [
+      [
+        "早餐",
+        "EGGDROP",
+        "₩5,700–7,400／份（NT$131–170）。",
+        "egg"
+      ],
+      [
+        "午餐",
+        "土俗村蔘雞湯",
+        "三碗基本款 ₩60,000 / NT$1,380。",
+        "tosok"
+      ],
+      [
+        "咖啡",
+        "清水堂（候選）",
+        "手沖₩6,500起；甜點三人分享。",
+        "cafe"
+      ],
+      [
+        "必吃",
+        "燉牛排骨",
+        "中份＋蒸餃 ₩78,000 / NT$1,794。",
+        "galbi"
+      ],
+      [
+        "選擇性",
+        "廣藏市場順熙家",
+        "綠豆煎餅 ₩6,000、肉煎餅 ₩4,000。",
+        "pancake"
+      ]
+    ]
+  },
+  {
+    "date": "2/25",
+    "weekday": "四",
+    "short": "南怡島・雪盆",
+    "icon": "❄️",
+    "title": "南怡島＋Vivaldi Snowy Land",
+    "subtitle": "A方案已定案｜一家三口雪盆、賞雪；中文團尚未預訂。",
+    "tip": "團體行程以購買的南怡島＋Snowy Land雙點組合為準，勿誤訂單純交通或滑雪課。確認2/25可選票種、三人總價、包含入島渡輪及雪樂園票、集合時間、取消條件。自然積雪不保證；出發前7–10天追蹤官方營運與天氣。",
+    "a": [
+      {
+        "id": "breakfast",
+        "time": "06:45–07:15",
+        "title": "住宿快速早餐",
+        "detail": "前一晚買好飯糰、吐司及熱飲；備防水手套、襪子、防滑鞋及乾暖衣物。",
+        "type": "美食",
+        "place": "home",
+        "priority": ""
+      },
+      {
+        "id": "pick",
+        "time": "07:30–08:00 預留",
+        "title": "弘大集合（待憑證確認）",
+        "detail": "候選 KKday 團公告集合新址 신촌로 28 SEOUL PICK；尚未訂團，勿當成確定集合地。",
+        "type": "交通",
+        "place": "pickup",
+        "priority": "待預訂"
+      },
+      {
+        "id": "nami",
+        "time": "上午／依團序",
+        "title": "南怡島森林散步",
+        "detail": "搭渡輪入島，選平坦林蔭步道、河岸及拍照區；實際順序看團體安排。",
+        "type": "景點",
+        "place": "nami",
+        "priority": ""
+      },
+      {
+        "id": "lunch",
+        "time": "中午",
+        "title": "一日遊午餐",
+        "detail": "選熱食休息，確認團費是否包含午餐。",
+        "type": "美食",
+        "place": null,
+        "priority": ""
+      },
+      {
+        "id": "snow",
+        "time": "下午／依團序",
+        "title": "Vivaldi Snowy Land 雪樂園",
+        "detail": "一家三口雪盆、玩雪、照相，選適合的設施，不安排滑雪課。",
+        "type": "體驗",
+        "place": "snowy",
+        "priority": "A方案"
+      },
+      {
+        "id": "return",
+        "time": "18:30–20:00 預留",
+        "title": "一日遊返抵弘大",
+        "detail": "實際回程由交通、天候及團體通知決定。",
+        "type": "交通",
+        "place": "home",
+        "priority": ""
+      },
+      {
+        "id": "dinner",
+        "time": "返抵後",
+        "title": "豚壽百熱湯飯",
+        "detail": "少排隊的熟食熱湯飯；太晚就近簡單吃。",
+        "type": "美食",
+        "place": "donsu",
+        "priority": ""
+      }
+    ],
+    "b": [
+      {
+        "id": "breakfast",
+        "time": "08:30",
+        "title": "弘大早餐",
+        "detail": "若雪樂園關閉，視道路、天候及團體取消規則決定。",
+        "type": "美食",
+        "place": "home",
+        "priority": ""
+      },
+      {
+        "id": "nami",
+        "time": "白天（道路安全）",
+        "title": "南怡島純賞景一日遊",
+        "detail": "雪場關閉而道路安全時，詢問改純南怡島團；尚未預訂。",
+        "type": "景點",
+        "place": "nami",
+        "priority": "備案"
+      },
+      {
+        "id": "coex",
+        "time": "白天（風雪過大）",
+        "title": "改 COEX 星空圖書館",
+        "detail": "道路不宜郊遊，取消南怡島並改2號線三成站室內行程；首爾林也取消。",
+        "type": "景點",
+        "place": "coex",
+        "priority": "二選一"
+      },
+      {
+        "id": "dinner",
+        "time": "18:00後",
+        "title": "弘大熱湯飯",
+        "detail": "返回弘大，早休息。",
+        "type": "美食",
+        "place": "donsu",
+        "priority": ""
+      }
+    ],
+    "transport": [
+      [
+        "候選團集合",
+        "KKday 目前公告弘大集合新地址：서울 마포구 신촌로 28（SEOUL PICK）。依最終預訂憑證與當日集合時間為準。"
+      ],
+      [
+        "郊外接駁",
+        "弘大→加平南怡島入島碼頭（渡輪）及洪川Vivaldi雪樂園（車序依團方安排，並非確定道路路線）。"
+      ],
+      [
+        "雪場取消",
+        "道路允許：純南怡島；道路不安全：2號線三成站 COEX 室內。不要勉強郊遊。"
+      ]
+    ],
+    "food": [
+      [
+        "早上",
+        "自備早餐",
+        "前一晚在超商買好；不要耽誤集合。",
+        "home"
+      ],
+      [
+        "估算",
+        "A方案三人",
+        "NT$5,400–8,400（規劃值，未確認2/25票價）；雪樂園平日原價₩43,000/人。",
+        "snowy"
+      ],
+      [
+        "晚餐",
+        "豚壽百豬肉湯飯",
+        "₩9,000／碗（NT$207）；延誤就吃簡單熟食。",
+        "donsu"
+      ]
+    ]
+  },
+  {
+    "date": "2/26",
+    "weekday": "五",
+    "short": "聖水・生活美學",
+    "icon": "☕",
+    "title": "聖水洞・咖啡與生活美學",
+    "subtitle": "文青咖啡、香氛、首爾林或星空圖書館；購物約1小時。",
+    "tip": "聖水站、能洞、大林倉庫及 TAMBURINS 定點間步行約1公里，不含街區散步。首爾林／COEX 下午二選一；天冷或累就直接回弘大。",
+    "a": [
+      {
+        "id": "breakfast",
+        "time": "09:00–09:45",
+        "title": "弘大早餐",
+        "detail": "飯捲或吐司。可選住宿附近早餐店。",
+        "type": "美食",
+        "place": "egg",
+        "priority": ""
+      },
+      {
+        "id": "transit",
+        "time": "09:45–10:40",
+        "title": "弘大 → 聖水",
+        "detail": "2號線直達聖水站3／4號出口。",
+        "type": "交通",
+        "place": "seongsu",
+        "priority": ""
+      },
+      {
+        "id": "street",
+        "time": "10:40–11:45",
+        "title": "聖水創意街區",
+        "detail": "延武場路散步，不排快閃長隊。",
+        "type": "景點",
+        "place": "seongsu",
+        "priority": ""
+      },
+      {
+        "id": "lunch",
+        "time": "12:00–13:00",
+        "title": "能洞水芹菜牛肉湯",
+        "detail": "每人一碗湯飯，加點熟牛肉煎餅可分享。",
+        "type": "美食",
+        "place": "neung",
+        "priority": ""
+      },
+      {
+        "id": "cafe",
+        "time": "13:00–14:00",
+        "title": "大林倉庫咖啡廳",
+        "detail": "紅磚倉庫藝文空間，安排坐下休息。",
+        "type": "美食",
+        "place": "daelim",
+        "priority": ""
+      },
+      {
+        "id": "shop",
+        "time": "14:00–15:00",
+        "title": "TAMBURINS ＋街區特色小店",
+        "detail": "試香、拍建築；購物合計不超過1小時。",
+        "type": "購物",
+        "place": "tamb",
+        "priority": ""
+      },
+      {
+        "id": "forest",
+        "time": "15:00–17:00（晴天）",
+        "title": "首爾林散步",
+        "detail": "天氣好才去，走短程平坦路段。",
+        "type": "散步",
+        "place": "forest",
+        "priority": "二選一"
+      },
+      {
+        "id": "coex",
+        "time": "15:00–17:00（冷天）",
+        "title": "COEX 星空圖書館",
+        "detail": "冷天改室內，聖水搭2號線至三成站；不要兩個都跑。",
+        "type": "景點",
+        "place": "coex",
+        "priority": "二選一"
+      },
+      {
+        "id": "return",
+        "time": "17:00–18:00",
+        "title": "返回弘大",
+        "detail": "2號線回弘大入口站。",
+        "type": "交通",
+        "place": "home",
+        "priority": ""
+      },
+      {
+        "id": "dinner",
+        "time": "18:00–19:30",
+        "title": "黃곱烤牛腸",
+        "detail": "熟牛腸拼盤及炒飯；候位太久切換湯飯。",
+        "type": "美食",
+        "place": "hwang",
+        "priority": ""
+      },
+      {
+        "id": "rest",
+        "time": "20:00",
+        "title": "回住宿",
+        "detail": "可自由休息。",
+        "type": "住宿",
+        "place": "home",
+        "priority": ""
+      }
+    ],
+    "b": [
+      {
+        "id": "breakfast",
+        "time": "09:00",
+        "title": "弘大早餐",
+        "detail": "附近簡單吃。",
+        "type": "美食",
+        "place": "egg",
+        "priority": ""
+      },
+      {
+        "id": "lunch",
+        "time": "11:30–12:30",
+        "title": "聖水能洞牛肉湯",
+        "detail": "早點到餐廳。",
+        "type": "美食",
+        "place": "neung",
+        "priority": ""
+      },
+      {
+        "id": "cafe",
+        "time": "13:00",
+        "title": "大林倉庫咖啡",
+        "detail": "室內休息。",
+        "type": "美食",
+        "place": "daelim",
+        "priority": ""
+      },
+      {
+        "id": "shop",
+        "time": "14:00",
+        "title": "TAMBURINS",
+        "detail": "只逛精選店。",
+        "type": "購物",
+        "place": "tamb",
+        "priority": ""
+      },
+      {
+        "id": "coex",
+        "time": "15:00",
+        "title": "COEX 星空圖書館",
+        "detail": "室內備案；如果2/25已看過就直接回弘大。",
+        "type": "景點",
+        "place": "coex",
+        "priority": ""
+      },
+      {
+        "id": "dinner",
+        "time": "18:00",
+        "title": "黃곱烤牛腸",
+        "detail": "排隊太久改附近熟食。",
+        "type": "美食",
+        "place": "hwang",
+        "priority": ""
+      },
+      {
+        "id": "rest",
+        "time": "20:00",
+        "title": "回住宿",
+        "detail": "交通依即時天候。",
+        "type": "住宿",
+        "place": "home",
+        "priority": ""
+      }
+    ],
+    "transport": [
+      [
+        "弘大 → 聖水",
+        "2號線直達，往新村、市廳、往十里方向至聖水站3／4號出口。"
+      ],
+      [
+        "聖水街區",
+        "聖水站4號出口→能洞（延武場路42）→大林倉庫（聖水二路78）→TAMBURINS（延武場5街8）。"
+      ],
+      [
+        "下午二選一",
+        "晴天短程叫車去首爾林；冷天搭2號線聖水→三成站沿COEX指標。回弘大依2號線；不另排購物百貨。"
+      ]
+    ],
+    "food": [
+      [
+        "午餐",
+        "能洞水芹菜牛肉湯",
+        "₩15,000／碗；三人 NT$1,035。",
+        "neung"
+      ],
+      [
+        "咖啡",
+        "大林倉庫",
+        "咖啡甜點每人預留 NT$184–345。",
+        "daelim"
+      ],
+      [
+        "購物",
+        "TAMBURINS",
+        "CHAMO手霜 ₩39,000（NT$897）；試香不必買。",
+        "tamb"
+      ],
+      [
+        "晚餐",
+        "黃곱烤牛腸",
+        "三人預留 NT$1,800–2,300。",
+        "hwang"
+      ]
+    ]
+  },
+  {
+    "date": "2/27",
+    "weekday": "六",
+    "short": "市場・南山・汗蒸",
+    "icon": "🗼",
+    "title": "南大門・明洞・南山與汗蒸幕",
+    "subtitle": "白帶魚、精選採買、南山纜車、醬蟹及熟食、汗蒸。",
+    "tip": "週六排隊較多，南山纜車太久或能見度差就取消，提早醬蟹或汗蒸幕。購物只約1.5小時。醬蟹店需確認可1份醬蟹＋2份熟食；生醃蟹有食品安全風險，熟食更安全。",
+    "a": [
+      {
+        "id": "breakfast",
+        "time": "09:00–09:45",
+        "title": "弘大早餐",
+        "detail": "簡單吃，留胃給白帶魚午餐。",
+        "type": "美食",
+        "place": "home",
+        "priority": ""
+      },
+      {
+        "id": "transit",
+        "time": "10:00–10:30",
+        "title": "弘大 → 南大門",
+        "detail": "2號線至市廳後步行或短程叫車；累就直接叫車。",
+        "type": "交通",
+        "place": "namdaemun",
+        "priority": ""
+      },
+      {
+        "id": "market",
+        "time": "10:30–11:45",
+        "title": "南大門市場",
+        "detail": "韓國傳統市場街景；少量海苔、零食及特色小物。",
+        "type": "景點",
+        "place": "namdaemun",
+        "priority": ""
+      },
+      {
+        "id": "fish",
+        "time": "12:00–13:00",
+        "title": "希樂白帶魚料理",
+        "detail": "辣燉魚與烤魚分享，安排週六（週日公休）。",
+        "type": "美食",
+        "place": "fish",
+        "priority": ""
+      },
+      {
+        "id": "olive",
+        "time": "13:00–14:30",
+        "title": "明洞精選購物",
+        "detail": "Olive Young Central（M Plaza）45–60分鐘，餘下採買零食伴手禮。",
+        "type": "購物",
+        "place": "olive",
+        "priority": ""
+      },
+      {
+        "id": "cafe",
+        "time": "14:30–15:00",
+        "title": "明洞咖啡廳休息",
+        "detail": "就近找有座位、不需久候的店；咖啡與甜點按現場價。",
+        "type": "美食",
+        "place": "myeongdong",
+        "priority": ""
+      },
+      {
+        "id": "cable",
+        "time": "15:00–15:30",
+        "title": "南山纜車下站",
+        "detail": "從明洞叫車至소파로 83，避免爬坡；候位久就取消。",
+        "type": "交通",
+        "place": "cable",
+        "priority": ""
+      },
+      {
+        "id": "tower",
+        "time": "15:30–17:30",
+        "title": "N首爾塔",
+        "detail": "纜車來回，塔外先看景；展望台視能見度另購。",
+        "type": "景點",
+        "place": "tower",
+        "priority": "可取消"
+      },
+      {
+        "id": "crab",
+        "time": "18:00–19:15",
+        "title": "⭐ Odarijip 明洞醬蟹",
+        "detail": "必吃；先確認可混合點熟食，爸爸女兒可選全熟餐點。",
+        "type": "美食",
+        "place": "crab",
+        "priority": "必吃"
+      },
+      {
+        "id": "spa",
+        "time": "19:30–21:00",
+        "title": "SPAREX 汗蒸幕",
+        "detail": "4號線至東大門歷史文化公園站13號出口，地下B3/B4；依體力調整。",
+        "type": "體驗",
+        "place": "spa",
+        "priority": ""
+      },
+      {
+        "id": "return",
+        "time": "21:30–22:00",
+        "title": "返回弘大",
+        "detail": "2號線東大門歷史文化公園站→弘大入口站；時間晚或累就叫車。",
+        "type": "交通",
+        "place": "home",
+        "priority": ""
+      }
+    ],
+    "b": [
+      {
+        "id": "breakfast",
+        "time": "09:00",
+        "title": "弘大早餐",
+        "detail": "簡單吃。",
+        "type": "美食",
+        "place": "home",
+        "priority": ""
+      },
+      {
+        "id": "fish",
+        "time": "11:45–13:00",
+        "title": "南大門希樂白帶魚",
+        "detail": "縮短戶外市場。",
+        "type": "美食",
+        "place": "fish",
+        "priority": ""
+      },
+      {
+        "id": "olive",
+        "time": "13:00–14:30",
+        "title": "OLIVE YOUNG Central",
+        "detail": "室內少量採買。",
+        "type": "購物",
+        "place": "olive",
+        "priority": ""
+      },
+      {
+        "id": "cafe",
+        "time": "14:30–16:00",
+        "title": "明洞咖啡休息",
+        "detail": "取消南山塔，不延長購物。",
+        "type": "美食",
+        "place": "myeongdong",
+        "priority": ""
+      },
+      {
+        "id": "crab",
+        "time": "17:00",
+        "title": "⭐ Odarijip 醬蟹＋熟食",
+        "detail": "早點用餐。",
+        "type": "美食",
+        "place": "crab",
+        "priority": "必吃"
+      },
+      {
+        "id": "spa",
+        "time": "18:30–20:00",
+        "title": "SPAREX 汗蒸幕",
+        "detail": "當天確認營運。",
+        "type": "體驗",
+        "place": "spa",
+        "priority": ""
+      },
+      {
+        "id": "return",
+        "time": "20:30",
+        "title": "回弘大",
+        "detail": "地鐵2號線或叫車。",
+        "type": "交通",
+        "place": "home",
+        "priority": ""
+      }
+    ],
+    "transport": [
+      [
+        "弘大 → 南大門",
+        "2號線弘大入口→市廳站，視腿力步行／短程叫車至市場。會賢站（4號線）6號出口距魚料理巷約294公尺。"
+      ],
+      [
+        "南大門 → 明洞 → 南山",
+        "市場到明洞步行或短程叫車；明洞站6號出口附近 M Plaza，前往纜車請叫車到소파로 83，搭來回。"
+      ],
+      [
+        "明洞 → 汗蒸幕 → 弘大",
+        "明洞站4號線往東大門歷史文化公園站（13號出口），SPAREX地下；再搭2號線往乙支路、市廳、新村方向回弘大。"
+      ]
+    ],
+    "food": [
+      [
+        "午餐",
+        "希樂白帶魚",
+        "燉魚／烤魚各約₩14,000，三人約NT$966。",
+        "fish"
+      ],
+      [
+        "採買",
+        "Olive Young Central",
+        "防曬官網原價 ₩25,000；面膜以預算₩1,000–3,000/片。",
+        "olive"
+      ],
+      [
+        "必吃",
+        "Odarijip 醬蟹",
+        "₩30,000–40,800／人份；其他兩位可問熟食及點餐規定。",
+        "crab"
+      ],
+      [
+        "體驗",
+        "SPAREX",
+        "夜間成人₩16,000，三人NT$1,104。",
+        "spa"
+      ]
+    ]
+  },
+  {
+    "date": "2/28",
+    "weekday": "日",
+    "short": "延南洞・返台",
+    "icon": "✈️",
+    "title": "延南洞慢活・返回台灣",
+    "subtitle": "不跨遠區、烤鰻魚候選、按時間離開弘大。",
+    "tip": "住宿退房最晚11:00，提前確認可以寄放行李；不為排隊餐廳延誤。依訂位資料 BR159 19:45 仁川第二航廈起飛，最晚14:30–15:00計畫從弘大出發。行李或交通不順提前走。",
+    "a": [
+      {
+        "id": "breakfast",
+        "time": "09:00–10:00",
+        "title": "弘大／延南洞悠閒早餐",
+        "detail": "咖啡、吐司、韓式飯捲；選有座位的近店。",
+        "type": "美食",
+        "place": "egg",
+        "priority": ""
+      },
+      {
+        "id": "checkout",
+        "time": "10:00–11:00",
+        "title": "整理行李、退房",
+        "detail": "確認寄放行李後才外出。",
+        "type": "住宿",
+        "place": "home",
+        "priority": ""
+      },
+      {
+        "id": "walk",
+        "time": "11:00–11:30",
+        "title": "延南洞 京義線森林公園",
+        "detail": "短程平坦散步，享受首爾最後上午。",
+        "type": "散步",
+        "place": "yeonnam",
+        "priority": ""
+      },
+      {
+        "id": "eel",
+        "time": "11:30–13:00",
+        "title": "風川鰻魚 延南店（推薦）",
+        "detail": "兩條鰻魚三人分享，若排隊久直接換同區熟食。",
+        "type": "美食",
+        "place": "eel",
+        "priority": ""
+      },
+      {
+        "id": "bags",
+        "time": "13:00–14:00",
+        "title": "取回行李、補買遺漏伴手禮",
+        "detail": "不另排購物；確認證件與機票。",
+        "type": "住宿",
+        "place": "home",
+        "priority": ""
+      },
+      {
+        "id": "airport",
+        "time": "14:30–15:00",
+        "title": "弘大 → 仁川機場 T2",
+        "detail": "弘大入口站搭AREX普通車往仁川機場第二航廈，不能在T1就下車。",
+        "type": "交通",
+        "place": "home",
+        "priority": ""
+      },
+      {
+        "id": "check",
+        "time": "16:00–16:30",
+        "title": "抵達第二航廈、報到",
+        "detail": "留足安檢、行李及退稅時間。",
+        "type": "交通",
+        "place": null,
+        "priority": ""
+      },
+      {
+        "id": "flight",
+        "time": "19:45–21:40",
+        "title": "BR159 返回台灣",
+        "detail": "韓國當地19:45起飛；台灣當地21:40抵達。",
+        "type": "交通",
+        "place": null,
+        "priority": ""
+      }
+    ],
+    "b": [
+      {
+        "id": "breakfast",
+        "time": "09:00",
+        "title": "住宿附近早餐",
+        "detail": "取消戶外散步。",
+        "type": "美食",
+        "place": "egg",
+        "priority": ""
+      },
+      {
+        "id": "checkout",
+        "time": "10:00–11:00",
+        "title": "打包退房",
+        "detail": "不要為美食或購物影響返程。",
+        "type": "住宿",
+        "place": "home",
+        "priority": ""
+      },
+      {
+        "id": "lunch",
+        "time": "11:30",
+        "title": "近住宿湯飯",
+        "detail": "可選豚壽百；視時間快速吃。",
+        "type": "美食",
+        "place": "donsu",
+        "priority": ""
+      },
+      {
+        "id": "airport",
+        "time": "14:00前後",
+        "title": "提前出發前往T2",
+        "detail": "風雪或交通延誤時更早離開弘大。",
+        "type": "交通",
+        "place": "home",
+        "priority": ""
+      },
+      {
+        "id": "flight",
+        "time": "19:45–21:40",
+        "title": "BR159 返回台灣",
+        "detail": "依航空公司行前通知。",
+        "type": "交通",
+        "place": null,
+        "priority": ""
+      }
+    ],
+    "transport": [
+      [
+        "弘大 → 延南洞",
+        "弘大入口站3號出口京義線森林公園；鰻魚店靠2號出口，步行約6分鐘。"
+      ],
+      [
+        "弘大 → 仁川 T2",
+        "AREX 普通列車往仁川機場；終點第二航廈。依出發日即時班次和航空公司規定預留時間。"
+      ],
+      [
+        "機場優先",
+        "14:30–15:00計畫離開弘大；有任何延誤則提早離開，跳過採買及用餐。"
+      ]
+    ],
+    "food": [
+      [
+        "早餐",
+        "韓式吐司或飯捲",
+        "依住宿附近店家和開店時間。",
+        "egg"
+      ],
+      [
+        "午餐",
+        "風川鰻魚 延南店",
+        "2條 ₩68,000（NT$1,564）；午餐候位過久→熟食湯飯。",
+        "eel"
+      ],
+      [
+        "回程",
+        "機場／機上餐",
+        "以準時登機為主。"
+      ]
+    ]
+  }
 ];
-const CHECKLIST=["護照效期、旅平險、機票與住宿確認單","eSIM 安裝完成（至少 2 支手機可獨立上網）","Naver Map 收藏住宿、每日景點與 A/B 餐廳","CATCHTABLE Global 登入","滑雪團、集合點、接駁與雪具確認","汗蒸幕營業時間／預約規則確認","出發前 7–14 天重算交通卡方案","確認餐廳營業日及候位方式、聖水快閃","查看每日天氣、雪況與 N 首爾塔能見度","防風外套、防滑鞋、手套與暖暖包","確認行李重量及回程購物空間","退房時間與回程機場交通確認"];
+const CHECKLIST=["護照效期、旅平險、機票與住宿確認單","eSIM 安裝完成（至少 2 支手機可獨立上網）","Naver Map 收藏住宿、每日景點與 A/B 餐廳","CATCHTABLE Global 登入","A方案：2/25 雙點團、入場票、集合、接駁及雪地用品確認","汗蒸幕營業時間／預約規則確認","出發前 7–14 天重算交通卡方案","確認餐廳營業日、候位及醬蟹可搭配熟食","查看每日天氣、雪況與 N 首爾塔能見度","防風外套、防滑鞋、手套與暖暖包","確認行李重量及回程購物空間","退房時間與回程機場交通確認"];
 const TOOLS=[["Naver Map","韓國地圖、交通導航","https://map.naver.com/"],["KakaoMap","備用地圖與實際道路","https://map.kakao.com/"],["CATCHTABLE Global","餐廳預約、候位","https://www.catchtable.net/"],["Papago","菜單、韓文翻譯","https://papago.naver.com/"],["Visit Seoul","官方旅遊資訊","https://english.visitseoul.net/"],["VISITKOREA","韓國官方旅遊資訊","https://english.visitkorea.or.kr/"]];
 const PHRASES=[["3 명이에요.","我們三位。"],["웨이팅 어떻게 해요?","要怎麼候位？"],["한국 전화번호가 없어요.","我們沒有韓國電話號碼。"],["익힌 음식도 있어요?","有熟食嗎？"],["맵지 않게 해 주세요.","請不要太辣。"],["홍대입구역 1번 출구로 가 주세요.","請到弘大入口站 1 號出口。"]];
 
 "use strict";
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const storageKey="travel-companion-seoul-2027-v1";
-let state={favorites:[],completed:[],checks:[],modes:{},day:0};
-try{const parsed=JSON.parse(localStorage.getItem(storageKey)||"null");if(parsed&&typeof parsed==="object"){state={...state,...parsed};for(const k of ["favorites","completed","checks"])if(!Array.isArray(state[k]))state[k]=[];if(!state.modes||typeof state.modes!=="object")state.modes={};}}catch{}
+
+const storageKey="travel-companion-seoul-2027-v2",legacyKey="travel-companion-seoul-2027-v1",draftKey="mahong-travel-drafts-v1";
+const oldTitles=[{"a":["機場→弘大","住宿入住","弘大主商圈","韓式代烤烤肉","弘大／延南洞"],"b":["機場→弘大","入住休息","AK PLAZA","烤肉／湯飯"]},{"a":["弘大早餐","弘大→景福宮","景福宮","北村","安國咖啡","仁寺洞／益善洞","廣藏市場","DDP","陳玉華一隻雞","回弘大"],"b":["弘大早餐","景福宮","國立民俗博物館","安國／仁寺洞","廣藏市場","DDP","熱湯晚餐","回弘大"]},{"a":["快速早餐","滑雪團集合","滑雪／玩雪","午餐","回首爾","弘大烤牛腸／湯飯"],"b":["弘大早餐","COEX","COEX午餐","水族館／購物","商場晚餐","回弘大"]},{"a":["弘大早餐","聖水購物","聖水午餐","延武場購物咖啡","首爾林","聖水晚餐","回弘大"],"b":["弘大早餐","聖水購物","熱湯／烤肉午餐","咖啡及旗艦店","晚餐"]},{"a":["弘大早餐","南大門市場","白帶魚","明洞購物","醬蟹／熟食","N首爾塔","汗蒸幕","回弘大"],"b":["弘大早餐","南大門白帶魚","明洞購物","醬蟹／熟食","咖啡","汗蒸幕","回弘大"]},{"a":["韓式早餐","弘大採買","退房","遺珠補吃","弘大→機場"],"b":["早餐退房","退房","機場"]}],oldMap=[{"a":["airport","checkin",null,"bbq","street"],"b":["airport","checkin",null,"bbq"]},{"a":["breakfast","transit","palace","bukchon","ikseon","insa","market",null,null,"rest"],"b":["breakfast","palace","museum","ikseon",null,null,null,"rest"]},{"a":["breakfast",null,null,"lunch","return","dinner"],"b":["breakfast","coex",null,null,null,null]},{"a":["breakfast","street","lunch","cafe","forest",null,"return"],"b":["breakfast",null,"lunch","cafe","dinner"]},{"a":["breakfast","market","fish","olive","crab","tower","spa","return"],"b":["breakfast","fish","olive","crab","cafe","spa","return"]},{"a":["breakfast",null,"checkout",null,"airport"],"b":["breakfast","checkout","airport"]}];
+const emptyState=()=>({schema:2,favorites:[],completed:[],checks:[],modes:{},day:0,legacy:{favorites:[],completed:[]}});
+function readStored(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch{return null}}
+function validItemId(id){if(typeof id!=="string")return false;const m=id.match(/^([0-5])-([ab])-([a-z][a-z0-9_]*)$/);return !!m&&DAYS[+m[1]][m[2]].some(x=>x.id===m[3]);}
+function cleanState(raw){const s=emptyState();if(!raw||typeof raw!=="object")return s;for(const k of ["favorites","completed"])if(Array.isArray(raw[k]))s[k]=[...new Set(raw[k].filter(validItemId))];if(Array.isArray(raw.checks))s.checks=[...new Set(raw.checks.filter(i=>Number.isInteger(i)&&i>=0&&i<CHECKLIST.length))];if(raw.modes&&typeof raw.modes==="object")for(let i=0;i<6;i++)if(raw.modes[i]==="a"||raw.modes[i]==="b")s.modes[i]=raw.modes[i];if(Number.isInteger(raw.day)&&raw.day>=0&&raw.day<6)s.day=raw.day;if(raw.legacy&&typeof raw.legacy==="object")for(const k of ["favorites","completed"])if(Array.isArray(raw.legacy[k]))s.legacy[k]=raw.legacy[k].filter(x=>typeof x==="string").slice(0,100).map(x=>x.slice(0,200));return s}
+function migrate(raw){
+ const s=emptyState();if(!raw||typeof raw!=="object")return s;
+ for(const k of ["favorites","completed"])for(const id of Array.isArray(raw[k])?raw[k]:[]){if(typeof id!=="string")continue;const m=id.match(/^([0-5])-([ab])-(\d+)$/);if(!m)continue;const d=+m[1],mode=m[2],i=+m[3],old=oldTitles[d]?.[mode]?.[i]||id,now=oldMap[d]?.[mode]?.[i],key=d+"-"+mode+"-"+now;s.legacy[k].push("DAY "+(d+1)+" "+mode.toUpperCase()+"｜"+old);if(now&&validItemId(key)&&!s[k].includes(key)&&k==="favorites")s[k].push(key)}
+ if(Array.isArray(raw.checks))s.checks=raw.checks.filter(i=>Number.isInteger(i)&&i>=0&&i<CHECKLIST.length&&![4,5,7,8].includes(i));if(Number.isInteger(raw.day)&&raw.day>=0&&raw.day<6)s.day=raw.day;
+ // Revised itinerary starts in A. Original modes and completion records are archived instead of guessing.
+ return cleanState(s);
+}
+let storedV2=readStored(storageKey),legacyRaw=readStored(legacyKey);
+let state=storedV2?cleanState(storedV2):migrate(legacyRaw);
 function save(){try{localStorage.setItem(storageKey,JSON.stringify(state));}catch{}}
+if(!storedV2&&legacyRaw)save();
 let day=Math.max(0,Math.min(5,Number.isInteger(state.day)?state.day:0)), mode=state.modes[day]==="b"?"b":"a", view="trip", activePlace=null;
 const localDate=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 const tripIndex=Number(localDate.slice(-2))-23;
@@ -190,36 +2471,43 @@ function tick(){
  else{$("countdown-label").textContent="完成旅程";$("countdown-number").textContent="6";$("countdown-unit").textContent="天";}
 }
 tick();setInterval(tick,30000);
-function routeLink(p){return "https://map.naver.com/p/search/"+encodeURIComponent(p.ko);}
-function kakaoLink(p){return "https://map.kakao.com/link/search/"+encodeURIComponent(p.ko);}
-function itemId(d,m,i){return d+"-"+m+"-"+i;}
-function readItem(id){const [d,m,i]=id.split("-");const item=DAYS[Number(d)]?.[m]?.[Number(i)];return item?{item,d:Number(d),m,i:Number(i)}:null;}
+function routeLink(p){return "https://map.naver.com/p/search/"+encodeURIComponent(p.ko+" "+(p.addr||""));}
+function kakaoLink(p){return "https://map.kakao.com/link/search/"+encodeURIComponent(p.ko+" "+(p.addr||""));}
+function itemId(d,m,i){return d+"-"+m+"-"+DAYS[d][m][i].id;}
+function readItem(id){if(!validItemId(id))return null;const [ds,m,key]=id.split("-"),d=Number(ds),i=DAYS[d][m].findIndex(e=>e.id===key);return i>=0?{item:DAYS[d][m][i],d,m,i}:null;}
 function typeClass(t){return t==="美食"?"food":t==="交通"?"move":["購物","逛街"].includes(t)?"shop":"";}
+function optionalStop(ev){return ["二選一","可取消","備案"].includes(ev.priority)}
 function updateCounts(){
- const max=DAYS.reduce((n,d,i)=>n+d[(state.modes[i]==="b"?"b":"a")].length,0);
- const n=DAYS.reduce((sum,d,i)=>sum+d[state.modes[i]==="b"?"b":"a"].filter((_,j)=>state.completed.includes(itemId(i,state.modes[i]==="b"?"b":"a",j))).length,0);
- const percent=Math.round(n*100/max);
- $("progress-text").textContent="行程完成 "+percent+"%";$("progress-bar").style.width=percent+"%";$("saved-count").textContent=state.favorites.length;
- const today=DAYS[day][mode];$("done-day").textContent=today.filter((_,i)=>state.completed.includes(itemId(day,mode,i))).length+" / "+today.length+" 完成";
+ const lists=DAYS.map((d,i)=>{const m=state.modes[i]==="b"?"b":"a";return d[m].map((e,j)=>({e,id:itemId(i,m,j)})).filter(x=>!optionalStop(x.e))});
+ const max=lists.flat().length,n=lists.flat().filter(x=>state.completed.includes(x.id)).length,percent=max?Math.round(n*100/max):0;
+ $("progress-text").textContent="主要行程完成 "+percent+"%";$("progress-bar").style.width=percent+"%";$("saved-count").textContent=state.favorites.length;
+ const today=lists[day];$("done-day").textContent=today.filter(x=>state.completed.includes(x.id)).length+" / "+today.length+" 主要行程完成";
 }
+function sourceLinks(p){return (p.refs||[]).map(([label,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+'</a>').join("")}
+function placeBlock(p,full){
+ if(!p)return "";
+ const img=p.photo?'<a class="place-photo" href="'+esc(p.photo.source)+'" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="'+esc(p.photo.src)+'" alt="'+esc(p.photo.label)+'" referrerpolicy="no-referrer"><span class="photo-text"><b>'+esc(p.photo.label)+'</b><small>點開公開照片來源；實際招牌可能更新</small></span></a>':'<a class="place-photo no-photo" href="'+routeLink(p)+'" target="_blank" rel="noopener">門面尚未核對；查看確切地址及地圖照片</a>';
+ const prices=(p.items||[]).map(([a,b])=>'<div class="price-row"><span>'+esc(a)+'</span><strong>'+esc(b)+'</strong></div>').join("");
+ return '<div class="place-info">'+(full?img:'')+'<div class="place-quick"><strong>'+esc(p.name)+'</strong><span>'+esc(p.ko)+'</span><span>'+esc(p.addr)+'</span>'+(full&&p.items?.length?'<span class="price-highlight">'+esc(p.items[0][0])+'：'+esc(p.items[0][1])+'</span>':'')+'<div><a class="direct-map" href="'+routeLink(p)+'" target="_blank" rel="noopener">⌖ Naver Map</a> <a class="direct-map" href="'+kakaoLink(p)+'" target="_blank" rel="noopener">KakaoMap</a></div></div><details class="place-more"><summary>推薦、價格、營業與交通細節</summary><div class="place-expanded">'+(!full?img:'')+'<p>'+esc(p.description)+'</p><p><b>交通：</b>'+esc(p.access)+'</p><p><b>營業：</b>'+esc(p.hours)+'</p>'+prices+'<p class="muted small">資料核對：2026/12/24。價位、候位及營運依當日現場為準。</p><div class="source-links">'+sourceLinks(p)+'</div></div></details></div>';
+}
+document.addEventListener("error",e=>{if(e.target instanceof HTMLImageElement&&e.target.closest(".place-photo"))e.target.classList.add("photo-failed")},true);
 function renderTabs(){
  $("day-tabs").innerHTML=DAYS.map((d,i)=>'<button type="button" class="day-tab '+(i===day?"active":"")+'" aria-pressed="'+(i===day)+'" data-day="'+i+'"><small>DAY '+(i+1)+' · 週'+d.weekday+'</small><b>'+d.date+'</b><span>'+d.icon+' '+d.short+'</span></button>').join("");
 }
 function routePlaces(){const keys=DAYS[day][mode].map(e=>e.place).filter(p=>p&&PLACES[p]);return [...new Set(keys)];}
 function renderTimeline(){
- const d=DAYS[day];$("selected-day-label").textContent="DAY "+(day+1)+" · "+d.date+"（"+d.weekday+"）";$("day-title").textContent=d.title;$("day-subtitle").textContent=mode==="b"?(day===2?"雪場取消備案・COEX 星空圖書館與室內購物":day===4?"風雪備案・保留市場與明洞，取消南山首爾塔":"雨雪天彈性調整・"+d.short):d.subtitle;$("day-icon").textContent=d.icon;
- $("mode-a").classList.toggle("active",mode==="a");$("mode-b").classList.toggle("active",mode==="b");
- $("mode-a").setAttribute("aria-pressed",mode==="a");$("mode-b").setAttribute("aria-pressed",mode==="b");
+ const d=DAYS[day];$("selected-day-label").textContent="DAY "+(day+1)+" · "+d.date+"（"+d.weekday+"）";$("day-title").textContent=d.title;$("day-subtitle").textContent=mode==="b"?(day===2?"雪場取消備案・純南怡島或 COEX，依道路天候二選一":day===4?"風雪備案・市場與明洞，取消南山":"雨雪天彈性調整・"+d.short):d.subtitle;$("day-icon").textContent=d.icon;
+ $("mode-a").classList.toggle("active",mode==="a");$("mode-b").classList.toggle("active",mode==="b");$("mode-a").setAttribute("aria-pressed",mode==="a");$("mode-b").setAttribute("aria-pressed",mode==="b");
  $("timeline").innerHTML=d[mode].map((ev,i)=>{
-   const id=itemId(day,mode,i), fav=state.favorites.includes(id),done=state.completed.includes(id);
-   return '<div class="timeline-item"><div class="time">'+esc(ev.time)+'</div><div class="time-line"><span class="time-dot"></span></div><article class="timeline-card '+(activePlace&&ev.place===activePlace?"selected ":"")+(done?"completed":"")+'" data-item="'+id+'"><div class="timeline-title"><h3>'+esc(ev.title)+'</h3><button class="fav-btn '+(fav?"on":"")+'" data-fav="'+id+'" aria-label="'+(fav?"取消收藏":"加入收藏")+'" aria-pressed="'+fav+'">'+(fav?"♥":"♡")+'</button></div><span class="category '+typeClass(ev.type)+'">'+esc(ev.type)+'</span><p>'+esc(ev.detail)+'</p><div class="card-actions">'+(ev.place?'<button class="locate-btn" data-place="'+ev.place+'">⌖ 地圖</button>':'')+'<button class="complete-btn '+(done?"on":"")+'" data-complete="'+id+'" aria-pressed="'+done+'">'+(done?"✓ 已完成":"○ 標記完成")+'</button></div></article></div>';
+   const id=itemId(day,mode,i), fav=state.favorites.includes(id),done=state.completed.includes(id),p=PLACES[ev.place];
+   const details=p&&(ev.place!=="home"&&(ev.type!=="交通"||["pickup","cable"].includes(ev.place))||ev.id==="checkin")?placeBlock(p,true):"";
+   return '<div class="timeline-item"><div class="time">'+esc(ev.time)+'</div><div class="time-line"><span class="time-dot"></span></div><article class="timeline-card '+(activePlace&&ev.place===activePlace?"selected ":"")+(done?"completed":"")+'" data-item="'+id+'"><div class="timeline-title"><h3>'+esc(ev.title)+'</h3><button class="fav-btn '+(fav?"on":"")+'" data-fav="'+id+'" aria-label="'+(fav?"取消收藏":"加入收藏")+'" aria-pressed="'+fav+'">'+(fav?"♥":"♡")+'</button></div><span class="category '+typeClass(ev.type)+'">'+esc(ev.type)+'</span>'+(ev.priority?'<span class="priority '+(ev.priority==="必吃"?"must":"")+'">'+esc(ev.priority)+'</span>':'')+'<p>'+esc(ev.detail)+'</p>'+details+'<div class="card-actions">'+(p?'<button class="locate-btn" data-place="'+ev.place+'">⌖ 地圖</button>':'')+'<button class="complete-btn '+(done?"on":"")+'" data-complete="'+id+'" aria-pressed="'+done+'">'+(done?"✓ 已完成":"○ 標記完成")+'</button></div></article></div>';
  }).join("");
- $("day-tip").querySelector("p").textContent=d.tip;
- updateCounts();
+ $("day-tip").querySelector("p").textContent=d.tip; updateCounts();
 }
 function renderSide(){
  const d=DAYS[day];$("transport").innerHTML=d.transport.map(([name,desc],i)=>'<div class="transport-item"><span class="transport-icon">'+(i===0?"🚇":i===1?"⌖":"⌂")+'</span><div><b>'+esc(name)+'</b><p>'+esc(desc)+'</p></div></div>').join("");
- $("food").innerHTML=d.food.map(([label,name,desc],i)=>'<div class="food-item"><b><span class="tag-'+(i===0?"a":"b")+'">'+esc(label)+'</span>'+esc(name)+'</b><p>'+esc(desc)+'</p></div>').join("");
+ $("food").innerHTML=d.food.map(([label,name,desc,key],i)=>'<div class="food-item"><b><span class="tag-'+(i===0?"a":"b")+'">'+esc(label)+'</span>'+esc(name)+'</b><p>'+esc(desc)+'</p>'+(key&&PLACES[key]?'<a class="direct-map" href="'+routeLink(PLACES[key])+'" target="_blank" rel="noopener">⌖ 地圖與店家</a>':'')+'</div>').join("");
 }
 function renderTrip(fit=true){renderTabs();renderTimeline();renderSide();if(fit){activePlace=null;fitMap();}else renderMap();renderMapDetail();}
 function changeDay(n){day=n;mode=state.modes[n]==="b"?"b":"a";state.day=day;save();activePlace=null;renderTrip();let tab=document.querySelector('[data-day="'+n+'"]');if(tab&&window.innerWidth<721){const list=$("day-tabs");list.scrollLeft=tab.offsetLeft-list.offsetLeft-(list.clientWidth-tab.clientWidth)/2;}}
@@ -236,6 +2524,8 @@ function renderPrep(){
 function renderFavorites(){
  const items=state.favorites.map(id=>[id,readItem(id)]).filter(([,r])=>r);
  $("favorites-list").innerHTML=items.length?items.map(([id,{item,d,m}])=>'<article class="panel favorite-card"><p class="eyebrow">DAY '+(d+1)+' · '+DAYS[d].date+' ・ '+(m==="a"?"A":"B")+'</p><h3>'+esc(item.title)+'</h3><p>'+esc(item.time)+' · '+esc(item.detail)+'</p><div class="card-actions"><button class="secondary-btn" data-jump="'+id+'">查看行程</button>'+(item.place?'<a class="primary-btn" href="'+routeLink(PLACES[item.place])+'" target="_blank" rel="noopener">Naver Map</a>':'')+'<button class="fav-btn on" data-fav="'+id+'" aria-label="移除收藏">♥</button></div></article>').join(""):'<div class="empty"><h3>還沒有收藏</h3><p>按行程卡上的愛心，就能在這裡快速找到。</p><button class="primary-btn" data-view="trip">瀏覽每日行程</button></div>';
+ const archive=$("legacy-archive"),fa=state.legacy.favorites,co=state.legacy.completed;
+ archive.classList.toggle("hidden",!(fa.length||co.length));if(fa.length||co.length)archive.innerHTML='<h3>舊版收藏與完成紀錄</h3><p class="muted small">同類收藏已移轉；舊版景點／完成紀錄均留存於舊資料，不誤計為新版完成。</p><ul>'+fa.map(x=>'<li>收藏：'+esc(x)+'</li>').join("")+co.map(x=>'<li>完成：'+esc(x)+'</li>').join("")+'</ul>';
  updateCounts();
 }
 document.addEventListener("click",async ev=>{
@@ -257,7 +2547,7 @@ $("reset-checklist").onclick=()=>{if(confirm("要清除所有行前勾選紀錄�
 // If online tiles fail, keep route points and a clearly marked schematic fallback.
 const map=$("map"),tileLayer=$("tiles"),fallback=$("map-fallback"),route=$("route-layer"),markers=$("markers");
 let mapZ=12,center={lat:37.56,lon:126.975},mW=0,mH=0,mapRendered=false,tileCache=new Map(),mapToken=0;
-const MAXZ=17,MINZ=10;
+const MAXZ=17,MINZ=8;
 function world(lat,lon,z){const size=256*Math.pow(2,z),rad=lat*Math.PI/180;return{x:(lon+180)/360*size,y:(1-Math.log(Math.tan(rad)+1/Math.cos(rad))/Math.PI)/2*size};}
 function unworld(x,y,z){const s=256*Math.pow(2,z);return{lon:x/s*360-180,lat:Math.atan(Math.sinh(Math.PI*(1-2*y/s)))*180/Math.PI};}
 function position(lat,lon){const c=world(center.lat,center.lon,mapZ),p=world(lat,lon,mapZ);return{x:p.x-c.x+mW/2,y:p.y-c.y+mH/2};}
@@ -292,7 +2582,7 @@ function drawTiles(){
  $("map-status").textContent=loaded?"OpenStreetMap · 概略路線":"區域示意地圖 · 點位概略";
 }
 function drawRoute(){
- const ctx=context(route);const pts=DAYS[day][mode].map(e=>e.place).filter(p=>p&&PLACES[p]).filter((p,i,a)=>i===0||p!==a[i-1]).map(k=>position(PLACES[k].lat,PLACES[k].lon));
+ const ctx=context(route);const pts=DAYS[day][mode].filter(e=>!optionalStop(e)).map(e=>e.place).filter(p=>p&&PLACES[p]).filter((p,i,a)=>i===0||p!==a[i-1]).map(k=>position(PLACES[k].lat,PLACES[k].lon));
  if(pts.length>1){ctx.strokeStyle="#ffffffd9";ctx.lineWidth=6;ctx.lineJoin="round";ctx.lineCap="round";ctx.beginPath();pts.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));ctx.stroke();ctx.strokeStyle="#207468";ctx.lineWidth=3;ctx.setLineDash([6,7]);ctx.stroke();}
 }
 function renderMarkers(){
@@ -306,7 +2596,7 @@ function renderMap(){if(!map.clientWidth)return;mW=map.clientWidth;mH=map.client
 function renderMapDetail(){
  const keys=routePlaces();const p=activePlace?PLACES[activePlace]:null;
  const chips=keys.map((k,i)=>'<button class="map-chip '+(k===activePlace?"active":"")+'" data-pin="'+k+'">'+(k==="home"?"⌂":i+1)+" "+esc(PLACES[k].name)+'</button>').join("");
- $("map-detail").innerHTML='<div class="map-chips">'+chips+'</div>'+(p?'<h3>'+esc(p.name)+'</h3><small>'+esc(p.ko)+' · '+esc(p.area)+'</small><div class="map-actions"><a class="primary-btn" target="_blank" rel="noopener" href="'+routeLink(p)+'">Naver Map 查導航</a><a class="secondary-btn" target="_blank" rel="noopener" href="'+kakaoLink(p)+'">KakaoMap</a></div>':'<h3>點選今天的景點</h3><small>'+ (day===2&&mode==="a"?"滑雪場待確認，先標示弘大基地。":"選擇圖釘，可查看韓文地點與地圖。")+'</small>');
+ $("map-detail").innerHTML='<div class="map-chips">'+chips+'</div>'+(p?'<h3>'+esc(p.name)+'</h3><small>'+esc(p.area)+'</small>'+placeBlock(p,false):'<h3>點選今天的景點</h3><small>'+(day===2&&mode==="a"?"A方案已設定：南怡島碼頭、Vivaldi及候選集合點；車序依訂單憑證。":"選擇圖釘，可查看指定地點的韓文地址、價格與導航。")+'</small>');
 }
 function focusPlace(key,scroll){
  if(!PLACES[key])return;activePlace=key;center={lat:PLACES[key].lat,lon:PLACES[key].lon};mapZ=Math.max(13,mapZ);renderMap();renderMapDetail();document.querySelectorAll(".timeline-card").forEach(c=>c.classList.toggle("selected",!!c.querySelector('[data-place="'+key+'"]')));
@@ -321,7 +2611,22 @@ map.addEventListener("pointermove",e=>{if(!drag)return;center=unworld(drag.c.x-(
 function stopDrag(){drag=null;map.classList.remove("dragging");}
 map.addEventListener("pointerup",stopDrag);map.addEventListener("pointercancel",stopDrag);
 window.addEventListener("resize",()=>{if(view==="trip")renderMap();});
-renderTrip();renderPrep();renderFavorites();
+
+function backupPayload(){return {format:"mahong-travel-companion-backup",version:2,exportedAt:new Date().toISOString(),seoul:state,drafts:readStored(draftKey),legacyV1:readStored(legacyKey)}}
+$("export-backup").onclick=()=>{const blob=new Blob([JSON.stringify(backupPayload(),null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="travel-assistant-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$("backup-status").textContent="已開始下載備份。請保存 JSON 到安全位置，另一台裝置可匯入。";toast("已開始下載備份")};
+$("import-backup").onclick=()=>$("backup-file").click();
+$("backup-file").addEventListener("change",async e=>{
+ const f=e.target.files?.[0];e.target.value="";if(!f)return;if(f.size>2*1024*1024){toast("備份過大，未匯入");return}
+ let data;try{data=JSON.parse(await f.text())}catch{toast("無法讀取 JSON，未匯入");return}
+ if(data?.format!=="mahong-travel-companion-backup"||data.version!==2||!data.seoul||data.seoul.schema!==2||!(data.drafts===null||Array.isArray(data.drafts))){toast("備份格式不符，未變更資料");return}
+ const next=cleanState(data.seoul);
+ const drafts=Array.isArray(data.drafts)?data.drafts.filter(d=>d&&typeof d.id==="string"&&typeof d.destination==="string").slice(0,200).map(d=>Object.fromEntries(["id","destination","start","end","people","budget","preferences","created","updated","createdAt","updatedAt"].map(k=>[k,typeof d[k]==="string"?d[k].slice(0,1200):typeof d[k]==="number"?d[k]:""]))):null;
+ if(!confirm("匯入將以備份取代本機收藏、完成紀錄、行前清單及備份內的旅程草稿。建議先下載目前備份。確定匯入？"))return;
+ const keys=[storageKey,draftKey,legacyKey],before={};try{for(const k of keys)before[k]=localStorage.getItem(k);localStorage.setItem(storageKey,JSON.stringify(next));if(drafts!==null)localStorage.setItem(draftKey,JSON.stringify(drafts));if(data.legacyV1&&typeof data.legacyV1==="object"&&!before[legacyKey])localStorage.setItem(legacyKey,JSON.stringify(data.legacyV1));}catch{try{for(const k of keys)if(k in before){if(before[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,before[k])}}catch{}toast("無法儲存，未完成匯入");return}
+ state=next;day=state.day;mode=state.modes[day]==="b"?"b":"a";renderPrep();renderFavorites();$("backup-status").textContent="備份已匯入。切換到每日行程或收藏可查看資料。";toast("已匯入備份");
+});
+
+renderTrip();renderPrep();renderFavorites();if(location.hash==="#backup"){setView("prep");requestAnimationFrame(()=>$("backup").scrollIntoView({block:"start"}));}
 
 </script>
 </body>
